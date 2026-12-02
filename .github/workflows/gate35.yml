@@ -18,7 +18,7 @@ jobs:
       - name: Fetch game
         run: |
           mkdir -p gate35
-          curl -L --retry 3 --fail -o gate35/index.html "https://aka.doubaocdn.com/s/vyfNisPlTO"
+          curl -L --retry 3 --fail -o gate35/index.html "https://aka.doubaocdn.com/s/BJLe9IWU9h"
           wc -c gate35/index.html
           sha256sum gate35/index.html
       - name: Commit
@@ -29,4 +29,4 @@ jobs:
           git commit -m "Gate35: round rear wheel sidewall" || exit 0
           git push origin HEAD:main
 
-# trigger: round wheel
+# trigger: round wheel final
