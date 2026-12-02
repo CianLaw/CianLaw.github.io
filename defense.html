@@ -8,9 +8,9 @@
     <title>尸潮防线 · Little City</title>
     <meta name="description" content="Little City 的独立尸潮防守模式：一整块雾边平地，丧尸从四面雾里出现，击杀掉金币，金币被吸进顶部金币栏，用来建造城墙和箭塔。" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <script type="module" crossorigin src="./assets/defense-CS9bzkzq.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
-    <link rel="stylesheet" crossorigin href="./assets/defense-C61x4zfB.css">
+    <script type="module" crossorigin src="./assets/modulepreload-polyfill-P2Xu9kJm.js"></script>
+    <script type="module" crossorigin src="./assets/main-COowr_JQ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/main-Cp12mcNd.css">
   </head>
   <body>
     <div id="defense-app" class="def">
@@ -26,8 +26,10 @@
             <p id="def-kicker">独立防守模式</p>
             <h1 id="def-title">尸潮防线</h1>
           </div>
+          <span id="edition-badge" class="edition-badge" hidden></span>
         </div>
         <div class="def-actions">
+          <button id="def-full" class="def-round def-full" type="button" aria-label="全屏" hidden>⛶</button>
           <button id="def-sound" class="def-round" type="button" aria-label="声音">♪</button>
           <button id="def-speed" class="def-round def-speed" type="button" aria-label="切换战斗速度">1×</button>
           <button id="def-pause" class="def-round" type="button" aria-label="暂停战斗">Ⅱ</button>
@@ -126,6 +128,36 @@
             <span id="status-coins" class="status-coins" aria-live="polite"><i class="coin-glyph" aria-hidden="true">◉</i> <b>140</b></span>
           </div>
 
+          <aside id="pc-rail" class="pc-rail" aria-label="战场情报">
+            <div class="rail-head">
+              <p class="eyebrow">FIELD NOTES · 本局</p>
+              <h2>雾边情报</h2>
+            </div>
+            <div class="rail-card rail-night">
+              <span class="rail-label">今晚</span>
+              <b id="pc-mode">雾林哨站</b>
+              <span class="rail-sub" id="pc-wave">准备 · 第 1 波</span>
+            </div>
+            <div class="rail-stats">
+              <div class="rail-stat"><span>城门</span><b id="pc-gate">150</b></div>
+              <div class="rail-stat"><span>击杀</span><b id="pc-kills">0</b></div>
+              <div class="rail-stat"><span>金币收益</span><b id="pc-earned">0</b></div>
+              <div class="rail-stat"><span>工事</span><b id="pc-works">0</b></div>
+            </div>
+            <div class="rail-card rail-threat">
+              <span class="rail-label">雾边威胁</span>
+              <div class="threat-row threat-left"><i aria-hidden="true"></i><span>左侧密林</span><b>主攻</b></div>
+              <div class="threat-row threat-fog"><i aria-hidden="true"></i><span>顶 / 底雾带</span><b>包抄</b></div>
+              <div class="threat-row threat-gate"><i aria-hidden="true"></i><span>右侧城门</span><b>偷袭</b></div>
+            </div>
+            <div class="rail-card rail-help">
+              <span class="rail-label">电脑操作</span>
+              <p><kbd>1–4</kbd> 选工事 <kbd>R</kbd> 拆除 <kbd>空格</kbd> 暂停</p>
+              <p><kbd>右键</kbd> 取消 <kbd>F</kbd> 全屏 <kbd>Esc</kbd> 菜单</p>
+            </div>
+            <p class="rail-selected" id="pc-selected">先选一件工事，再点右侧空地。</p>
+          </aside>
+
           <div id="board-wrap" class="board-wrap">
             <canvas id="board" aria-label="一整块雾边平地的纸板防线，丧尸从四面雾里出现"></canvas>
             <div id="wave-banner" class="wave-banner" hidden>
@@ -147,6 +179,19 @@
               <p id="dock-hint" class="dock-hint">选一件，再点空位。</p>
             </div>
             <div id="build-cards" class="build-cards" role="group" aria-label="防御建筑"></div>
+            <div id="pc-ledger" class="pc-ledger" hidden>
+              <div class="pc-ledger-head">
+                <span class="eyebrow">TOWER LEDGER · 工事账本</span>
+                <b id="pc-ledger-count">0 / 20</b>
+              </div>
+              <div id="pc-ledger-grid" class="pc-ledger-grid" role="group" aria-label="工事位账本"></div>
+              <p class="pc-ledger-hint">账本里的格子也能点：空位落工事，已建成的点一下升级。</p>
+            </div>
+            <div class="pc-dock-quote" aria-hidden="true">
+              <span class="pc-quote-stamp">守</span>
+              <p>“城墙会破，问题只是你把它守到第几波。”</p>
+              <small>— 夜班守则</small>
+            </div>
             <div class="dock-foot">
               <button id="raze-toggle" class="mini raze-toggle" type="button">拆除模式</button>
               <button id="start-wave" class="primary start-wave" type="button">开始第 1 波</button>
