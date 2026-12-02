@@ -18,7 +18,7 @@ jobs:
       - name: Fetch game
         run: |
           mkdir -p gate35
-          curl -L --retry 3 --retry-all-errors --max-time 30 --fail -o gate35/index.html "https://aka.doubaocdn.com/s/3UwNp2tqDs"
+          curl -L --retry 3 --retry-all-errors --max-time 90 --fail -o gate35/index.html "https://aka.doubaocdn.com/s/6Ylc3o198k"
           wc -c gate35/index.html
           sha256sum gate35/index.html
       - name: Commit
@@ -26,7 +26,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add gate35/index.html
-          git commit -m "Gate35: desktop lobby, settings, wheel and dpad" || exit 0
+          git commit -m "Gate35: coast 4P race map and victory animation" || exit 0
           git push origin HEAD:main
 
-# trigger: desktop lobby and settings
+# trigger: coast 4P race map
