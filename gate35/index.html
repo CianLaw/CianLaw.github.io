@@ -29,7 +29,7 @@ body{
 #hud{position:fixed;inset:0;pointer-events:none;z-index:5;transition:opacity .35s}
 body:not(.playing) #hud{opacity:0}
 body:not(.playing) #touch{opacity:0;pointer-events:none}
-#touch{transition:opacity .35s}
+#touch{opacity:var(--ctlAlpha,1);transition:opacity .35s}
 .topbar{position:absolute;top:calc(12px + env(safe-area-inset-top));left:14px;right:14px;display:flex;align-items:flex-start;justify-content:space-between}
 .leftcol{display:flex;flex-direction:column;gap:9px;align-items:flex-start}
 .chip{display:inline-flex;align-items:center;gap:7px;background:var(--glass);border:1px solid rgba(255,255,255,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:7px 12px;border-radius:999px;font-size:12px;font-weight:700;color:#0f2a33;box-shadow:0 6px 18px rgba(15,40,55,.12);white-space:nowrap}
@@ -53,6 +53,8 @@ body:not(.playing) #touch{opacity:0;pointer-events:none}
 
 .iconBtn{pointer-events:auto;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.9);background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#173842;display:grid;place-items:center;font-size:15px;box-shadow:0 6px 18px rgba(15,40,55,.13);cursor:pointer;flex:none}
 .iconBtn:active{transform:scale(.96)}
+.topTools{display:flex;align-items:center;gap:6px}
+.topTools .iconBtn{pointer-events:auto}
 
 .speedCard{position:absolute;right:14px;bottom:calc(18px + env(safe-area-inset-bottom));width:130px;height:130px;display:grid;place-items:center;filter:drop-shadow(0 10px 22px rgba(10,35,45,.16))}
 .speedCard svg{position:absolute;inset:0;width:100%;height:100%}
@@ -121,6 +123,10 @@ h1 small{display:block;font-size:clamp(20px,4.6vw,28px);letter-spacing:.02em;fon
 .tags span{background:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.95);color:#20414d;font-size:12px;font-weight:700;padding:7px 12px;border-radius:999px;box-shadow:0 6px 16px rgba(15,40,55,.1)}
 .btn{margin-top:24px;border:0;border-radius:999px;padding:16px 46px;font-size:17px;font-weight:900;letter-spacing:.02em;color:#032830;background:linear-gradient(180deg,#48e9f3,#12c3d4);box-shadow:0 14px 34px rgba(12,170,190,.38),inset 0 1px 0 rgba(255,255,255,.6);cursor:pointer;transition:transform .12s}
 .btn:active{transform:translateY(2px) scale(.99)}
+.startBtns{display:flex;flex-direction:column;align-items:center;gap:9px;margin-top:24px}
+.startBtns .btn{margin-top:0}
+.btnGhost{border:1px solid rgba(13,32,40,.14);border-radius:999px;padding:10px 24px;font-size:12px;font-weight:800;letter-spacing:.04em;color:#20414d;background:rgba(255,255,255,.66);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 8px 18px rgba(15,40,55,.08);cursor:pointer}
+.btnGhost:active{transform:scale(.98)}
 .hint{margin-top:14px;font-size:12px;color:#6b8692;line-height:1.8}
 .hint b{color:#2c4a56}
 @media (max-width:430px){
@@ -143,6 +149,44 @@ h1 small{display:block;font-size:clamp(20px,4.6vw,28px);letter-spacing:.02em;fon
 .btn2{margin-top:22px;border:0;border-radius:999px;padding:14px 38px;font-size:15px;font-weight:900;color:#04252b;background:linear-gradient(180deg,#42e6f2,#12c3d4);box-shadow:0 12px 28px rgba(12,170,190,.32);cursor:pointer}
 .btn2:active{transform:translateY(1px)}
 
+/* ---------- custom controls ---------- */
+body.ctl-s #touch .tbtn{width:54px;height:54px;font-size:16px}
+body.ctl-s #touch .tbtn.small{width:50px;height:50px;font-size:11px}
+body.ctl-s #touch .tbtn.reverse{width:54px;height:38px;font-size:11px}
+body.ctl-s #touch .tbtn.big{width:64px;height:64px;font-size:13px}
+body.ctl-l #touch .tbtn{width:74px;height:74px;font-size:22px}
+body.ctl-l #touch .tbtn.small{width:66px;height:66px;font-size:13px}
+body.ctl-l #touch .tbtn.reverse{width:72px;height:48px;font-size:13px}
+body.ctl-l #touch .tbtn.big{width:88px;height:88px;font-size:16px}
+body.mirrorPad #touch .pad.left{left:auto;right:14px;align-items:flex-end}
+body.mirrorPad #touch .pad.left .lwrap{align-items:flex-end}
+body.mirrorPad #touch .pad.right{right:auto;left:14px;align-items:flex-start}
+.customCard{width:min(430px,100%);max-height:calc(100vh - 56px);overflow:auto;touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:rgba(255,255,255,.9);border:1px solid rgba(255,255,255,.97);border-radius:26px;padding:24px 22px 20px;box-shadow:0 24px 60px rgba(10,40,55,.18);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);text-align:left;animation:rise .35s cubic-bezier(.2,.7,.2,1) both}
+.customCard .st{display:inline-flex;padding:6px 12px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.14em;background:rgba(19,198,216,.16);color:#087986}
+.customCard h2{font-size:24px;line-height:1.2;letter-spacing:-.02em;color:#0c1f27;margin:12px 0 4px;font-weight:900}
+.customCard .sub{font-size:12px;line-height:1.6;color:#5e7782;margin-bottom:6px}
+.setGroup{margin-top:16px}
+.setLabel{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;color:#24414d;letter-spacing:.03em}
+.setLabel em{font-style:normal;color:#0a96a8;font-variant-numeric:tabular-nums}
+.seg{display:flex;gap:8px;margin-top:8px}
+.seg button{flex:1;border:1px solid rgba(13,32,40,.12);border-radius:12px;padding:10px 6px;background:rgba(255,255,255,.75);font-family:inherit;font-size:12px;font-weight:800;color:#33515d;cursor:pointer;transition:background .15s,color .15s,transform .12s}
+.seg button:active{transform:scale(.98)}
+.seg button.on{background:linear-gradient(180deg,#38e2ec,#0fb8c8);border-color:rgba(255,255,255,.8);color:#033037;box-shadow:0 6px 14px rgba(12,170,190,.22)}
+#alphaRange{width:100%;margin-top:11px;accent-color:#0fb8c8;height:22px}
+.swatches{display:flex;gap:13px;margin-top:10px;align-items:center;flex-wrap:wrap}
+.swatch{width:38px;height:38px;border-radius:50%;border:2px solid rgba(255,255,255,.95);background:var(--sw);box-shadow:0 5px 12px rgba(10,30,40,.18),inset 0 0 0 1px rgba(13,32,40,.08);cursor:pointer;position:relative}
+.swatch.on{outline:3px solid #13c6d8;outline-offset:2px}
+.customActions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px}
+.linkBtn{border:0;background:transparent;font-family:inherit;font-size:12px;font-weight:800;color:#64808c;padding:8px 2px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.customActions .btn2{margin-top:0;padding:12px 30px;font-size:14px}
+
+@media (max-height:700px){
+  .customCard{padding:18px 18px 16px;max-height:calc(100vh - 28px)}
+  .customCard h2{font-size:21px;margin-top:9px}
+  .customCard .sub{font-size:11px}
+  .setGroup{margin-top:12px}
+  .seg button{padding:8px 5px}
+}
 @media (max-height:520px){
   h1{font-size:44px;margin:10px 0 4px}
   .lead,.tags,.hint{display:none}
@@ -174,7 +218,10 @@ h1 small{display:block;font-size:clamp(20px,4.6vw,28px);letter-spacing:.02em;fon
         <div class="tBar"><i id="tFill"></i></div>
       </div>
     </div>
-    <button id="mute" class="iconBtn" aria-label="声音">♪</button>
+    <div class="topTools">
+      <button id="mute" class="iconBtn" aria-label="声音">♪</button>
+      <button id="customBtn" class="iconBtn" aria-label="自定义" title="自定义">⚙</button>
+    </div>
   </div>
 
   <div class="driftCard">
@@ -227,7 +274,10 @@ h1 small{display:block;font-size:clamp(20px,4.6vw,28px);letter-spacing:.02em;fon
     <h1>最后<em>35</em>秒<small>把行李箱开到 A3 登机口</small></h1>
     <p class="lead">机场航站楼竞速。漂移攒气、放氮气冲刺，穿过锥桶和行李车的堵截，赶上最后一段登机时间。</p>
     <div class="tags"><span>漂移集气</span><span>氮气加速</span><span>A3 · 558 m</span></div>
-    <button id="startBtn" class="btn">开始驾驶</button>
+    <div class="startBtns">
+      <button id="startBtn" class="btn">开始驾驶</button>
+      <button id="customBtnStart" class="btnGhost">⚙ 自定义</button>
+    </div>
     <div class="hint" id="hintText">键盘：<b>WASD / 方向键</b> 驾驶 · <b>S / ↓</b> 倒车 · <b>空格</b> 漂移 · <b>Shift</b> 氮气</div>
   </div>
 </div>
@@ -244,6 +294,53 @@ h1 small{display:block;font-size:clamp(20px,4.6vw,28px);letter-spacing:.02em;fon
         <div><b id="statBest">—</b><span>最佳剩余</span></div>
       </div>
       <button class="btn2" id="againBtn">再来一次</button>
+    </div>
+  </div>
+</div>
+
+<div id="custom" class="overlay hidden">
+  <div class="panel">
+    <div class="customCard">
+      <div class="st">自定义</div>
+      <h2>调成你顺手的样子</h2>
+      <p class="sub">按钮大小、左右手布局、透明度和车身颜色，改完自动保存。</p>
+
+      <div class="setGroup">
+        <div class="setLabel"><span>按钮大小</span></div>
+        <div class="seg">
+          <button type="button" data-size="s">小</button>
+          <button type="button" data-size="m" class="on">标准</button>
+          <button type="button" data-size="l">大</button>
+        </div>
+      </div>
+
+      <div class="setGroup">
+        <div class="setLabel"><span>操作布局</span></div>
+        <div class="seg">
+          <button type="button" data-side="right" class="on">右手油门</button>
+          <button type="button" data-side="left">左手油门</button>
+        </div>
+      </div>
+
+      <div class="setGroup">
+        <div class="setLabel"><span>按钮透明度</span><em id="alphaVal">100%</em></div>
+        <input id="alphaRange" type="range" min="55" max="100" step="1" value="100" />
+      </div>
+
+      <div class="setGroup">
+        <div class="setLabel"><span>车身颜色</span></div>
+        <div class="swatches">
+          <button type="button" class="swatch on" data-color="blue" aria-label="深海蓝" style="--sw:#0a4c7a"></button>
+          <button type="button" class="swatch" data-color="pearl" aria-label="珍珠白" style="--sw:#dfe9ed"></button>
+          <button type="button" class="swatch" data-color="orange" aria-label="赛道橙" style="--sw:#c24916"></button>
+          <button type="button" class="swatch" data-color="green" aria-label="松石绿" style="--sw:#0b6f5f"></button>
+        </div>
+      </div>
+
+      <div class="customActions">
+        <button type="button" id="resetCustom" class="linkBtn">恢复默认</button>
+        <button type="button" id="customClose" class="btn2">完成</button>
+      </div>
     </div>
   </div>
 </div>
@@ -1315,6 +1412,7 @@ h1 small{display:block;font-size:clamp(20px,4.6vw,28px);letter-spacing:.02em;fon
     });
     var paintDark = new THREE.MeshStandardMaterial({color:0x051f4d, metalness:0.5, roughness:0.35, envMap:envTex, envMapIntensity:0.8});
     var paintLight = new THREE.MeshStandardMaterial({color:0x2b83ea, metalness:0.55, roughness:0.24, envMap:envTex, envMapIntensity:1.1});
+    kart.capMat = capMat; kart.sideMat = sideMat; kart.paintDark = paintDark; kart.paintLight = paintLight;
     var bodyMesh = new THREE.Mesh(geo, [capMat, sideMat]);
     bodyMesh.position.y = 1.06; bodyMesh.castShadow = true; bodyMesh.receiveShadow = true;
     kart.body.add(bodyMesh);
@@ -1711,6 +1809,98 @@ h1 small{display:block;font-size:clamp(20px,4.6vw,28px);letter-spacing:.02em;fon
     var m = Sound.toggle();
     this.textContent = m ? '✕' : '♪';
   });
+
+  // ---------------- custom controls ----------------
+  var CFG_KEY = 'gate35_custom_v1';
+  var CAR_COLORS = {
+    blue:{cap:0x073a6a, side:0x05284c, dark:0x051f4d, light:0x2b83ea},
+    pearl:{cap:0xdde8ec, side:0xaebfc7, dark:0x496571, light:0x9bc7d4},
+    orange:{cap:0xc24916, side:0x8f2d09, dark:0x5a1a05, light:0xff8a4c},
+    green:{cap:0x0b6f5f, side:0x074b40, dark:0x043129, light:0x25c49d}
+  };
+  var customCfg = {size:'m', side:'right', alpha:100, color:'blue'};
+  try{
+    var savedCfg = JSON.parse(localStorage.getItem(CFG_KEY) || 'null');
+    if(savedCfg){
+      if(['s','m','l'].indexOf(savedCfg.size) >= 0) customCfg.size = savedCfg.size;
+      if(['left','right'].indexOf(savedCfg.side) >= 0) customCfg.side = savedCfg.side;
+      if(typeof savedCfg.alpha === 'number') customCfg.alpha = Math.max(55, Math.min(100, savedCfg.alpha));
+      if(CAR_COLORS[savedCfg.color]) customCfg.color = savedCfg.color;
+    }
+  }catch(e){}
+
+  function saveCfg(){
+    try{ localStorage.setItem(CFG_KEY, JSON.stringify(customCfg)); }catch(e){}
+  }
+
+  function applyCfg(){
+    document.body.classList.remove('ctl-s','ctl-l','mirrorPad');
+    if(customCfg.size === 's') document.body.classList.add('ctl-s');
+    if(customCfg.size === 'l') document.body.classList.add('ctl-l');
+    if(customCfg.side === 'left') document.body.classList.add('mirrorPad');
+    document.documentElement.style.setProperty('--ctlAlpha', String(customCfg.alpha/100));
+    var c = CAR_COLORS[customCfg.color] || CAR_COLORS.blue;
+    if(kart.capMat){
+      kart.capMat.color.setHex(c.cap);
+      kart.sideMat.color.setHex(c.side);
+      kart.paintDark.color.setHex(c.dark);
+      kart.paintLight.color.setHex(c.light);
+    }
+  }
+
+  function syncCfg(){
+    document.querySelectorAll('#custom [data-size]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-size') === customCfg.size); });
+    document.querySelectorAll('#custom [data-side]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-side') === customCfg.side); });
+    document.querySelectorAll('#custom [data-color]').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-color') === customCfg.color); });
+    document.getElementById('alphaRange').value = String(customCfg.alpha);
+    document.getElementById('alphaVal').textContent = customCfg.alpha + '%';
+  }
+
+  function clearInputs(){
+    Object.keys(input).forEach(function(k){ input[k] = false; });
+    document.querySelectorAll('.tbtn.active').forEach(function(b){ b.classList.remove('active'); });
+  }
+
+  var customPrevState = null;
+  function openCustom(){
+    var panel = document.getElementById('custom');
+    if(!panel.classList.contains('hidden')) return;
+    customPrevState = state;
+    if(state === 'play') state = 'pause';
+    clearInputs();
+    syncCfg();
+    panel.classList.remove('hidden');
+  }
+  function closeCustom(){
+    document.getElementById('custom').classList.add('hidden');
+    if(customPrevState === 'play' && state === 'pause') state = 'play';
+    customPrevState = null;
+  }
+
+  document.getElementById('customBtn').addEventListener('click', openCustom);
+  document.getElementById('customBtnStart').addEventListener('click', openCustom);
+  document.getElementById('customClose').addEventListener('click', closeCustom);
+  document.getElementById('custom').addEventListener('click', function(e){ if(e.target === this) closeCustom(); });
+  document.querySelectorAll('#custom [data-size]').forEach(function(b){
+    b.addEventListener('click', function(){ customCfg.size = this.getAttribute('data-size'); applyCfg(); saveCfg(); syncCfg(); });
+  });
+  document.querySelectorAll('#custom [data-side]').forEach(function(b){
+    b.addEventListener('click', function(){ customCfg.side = this.getAttribute('data-side'); applyCfg(); saveCfg(); syncCfg(); });
+  });
+  document.querySelectorAll('#custom [data-color]').forEach(function(b){
+    b.addEventListener('click', function(){ customCfg.color = this.getAttribute('data-color'); applyCfg(); saveCfg(); syncCfg(); });
+  });
+  document.getElementById('alphaRange').addEventListener('input', function(){
+    customCfg.alpha = Number(this.value);
+    applyCfg(); saveCfg();
+    document.getElementById('alphaVal').textContent = customCfg.alpha + '%';
+  });
+  document.getElementById('resetCustom').addEventListener('click', function(){
+    customCfg = {size:'m', side:'right', alpha:100, color:'blue'};
+    applyCfg(); saveCfg(); syncCfg();
+  });
+  applyCfg();
+  syncCfg();
 
   // ---------------- game state ----------------
   var state = 'ready';
