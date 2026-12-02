@@ -23,8 +23,8 @@ jobs:
           ref: main
       - name: Download site
         run: |
-          curl -4 -L --retry 5 --retry-all-errors --retry-delay 2 --tlsv1.2 --http1.1 --no-check-certificate --fail -o /tmp/site.zip "https://aka.doubaocdn.com/s/qVHBXIZf3n"
-          echo "9b2eb228f978be9c599f405aa9f3acb962a5b3b99dcedd29820f1f166579d3a4  /tmp/site.zip" | sha256sum -c -
+          curl -4 -L --retry 5 --retry-all-errors --retry-delay 2 --tlsv1.2 --http1.1 --no-check-certificate --fail -o /tmp/site.zip "https://aka.doubaocdn.com/s/4iNc5PqLTv"
+          echo "c77f0518db5d53179117d340f06d3787145250ac86e04f0afc8b32bef097e85b  /tmp/site.zip" | sha256sum -c -
           rm -rf /tmp/site && mkdir -p /tmp/site
           unzip -q /tmp/site.zip -d /tmp/site
       - name: Replace site
@@ -35,5 +35,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Deploy Little City 2.7.0 paper legion" || true
+          git commit -m "Deploy Little City 2.8.0 living town" || true
           git push origin HEAD:main
