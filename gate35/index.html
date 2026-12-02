@@ -592,6 +592,16 @@ h1 small{display:block;font-size:clamp(20px,4.6vw,28px);letter-spacing:.02em;fon
     ctx.fillStyle = g; ctx.fillRect(0,0,w,h);
   });
 
+  function wallAOTex(reverse){
+    return makeTex(128,16,function(ctx,w,h){
+      var g = ctx.createLinearGradient(0,0,w,0);
+      var a='rgba(8,16,20,.56)', b='rgba(8,16,20,.16)', c='rgba(8,16,20,0)';
+      g.addColorStop(0,reverse?c:a); g.addColorStop(reverse?0.65:0.35,reverse?b:b); g.addColorStop(1,reverse?a:c);
+      ctx.fillStyle = g; ctx.fillRect(0,0,w,h);
+    });
+  }
+  var wallAOL = wallAOTex(false), wallAOR = wallAOTex(true);
+
   var tireTex = makeTex(256,128,function(ctx,w,h){
     ctx.fillStyle = '#191d20'; ctx.fillRect(0,0,w,h);
     for(var i=0;i<12;i++){
@@ -675,6 +685,12 @@ h1 small{display:block;font-size:clamp(20px,4.6vw,28px);letter-spacing:.02em;fon
   floor.rotation.x = -PI/2; floor.position.set(0,0,-300);
   floor.receiveShadow = true;
   world.add(floor);
+
+  // soft contact shading where the polished floor meets the wall
+  [-1,1].forEach(function(side){
+    var m = new THREE.Mesh(new THREE.PlaneGeometry(2.6,760), new THREE.MeshBasicMaterial({map:side<0?wallAOL:wallAOR,transparent:true,opacity:0.52,depthWrite:false}));
+    m.rotation.x = -PI/2; m.position.set(side*13.45,0.012,-300); m.renderOrder = 1; world.add(m);
+  });
 
   // guide dashes
   (function(){
