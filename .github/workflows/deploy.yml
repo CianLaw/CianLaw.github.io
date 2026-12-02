@@ -23,7 +23,7 @@ jobs:
           ref: main
       - name: Download site
         run: |
-          curl -L --retry 3 --fail -o /tmp/site.zip "https://aka.doubaocdn.com/s/wRURdSpsOP"
+          curl -L --retry 3 --fail -o /tmp/site.zip "https://aka.doubaocdn.com/s/Dir0gLhchX"
           rm -rf /tmp/site && mkdir -p /tmp/site
           unzip -q /tmp/site.zip -d /tmp/site
       - name: Replace site
@@ -34,5 +34,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Deploy Little City 2.4.3 membership badges" || true
+          git commit -m "Deploy Little City 2.4.4 portrait top bar" || true
           git push origin HEAD:main
