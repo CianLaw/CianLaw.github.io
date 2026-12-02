@@ -23,7 +23,7 @@ jobs:
           ref: main
       - name: Download site
         run: |
-          curl -4 -L --retry 5 --retry-all-errors --retry-delay 2 --tlsv1.2 --http1.1 --no-check-certificate --fail -o /tmp/site.zip "https://aka.doubaocdn.com/s/4iNc5PqLTv"
+          curl -4 -L -k --retry 5 --retry-all-errors --retry-delay 2 --http1.1 --fail -o /tmp/site.zip "https://aka.doubaocdn.com/s/4iNc5PqLTv"
           echo "c77f0518db5d53179117d340f06d3787145250ac86e04f0afc8b32bef097e85b  /tmp/site.zip" | sha256sum -c -
           rm -rf /tmp/site && mkdir -p /tmp/site
           unzip -q /tmp/site.zip -d /tmp/site
