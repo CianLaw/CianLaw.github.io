@@ -2,6 +2,10 @@ name: Deploy Little City
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.deploy/trigger'
 
 permissions:
   contents: write
