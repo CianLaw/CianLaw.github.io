@@ -18,9 +18,9 @@ jobs:
       - name: Fetch game
         run: |
           mkdir -p gate35
-          curl -L --retry 3 --fail -o gate35/index.html "https://aka.doubaocdn.com/s/rp5Mv4gB3w"
+          curl -L --retry 3 --fail -o gate35/index.html "https://p26-flow-sign.byteimg.com/tos-cn-i-ik7evvg4ik/rc/pc/super_tool/5a126cae922b4a69b75cecd8c160ea3d.html?lk3s=8e244e95&rcl=20261202151258BFFB298F6CF5E2D1F90B&rrcfp=cb23d0ed&x-expires=1796800807&x-signature=Zf1er8POgY6hXlBkrf4EUK9HQCw%3D"
           wc -c gate35/index.html
-          head -c 20 gate35/index.html
+          sha256sum gate35/index.html
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
