@@ -23,7 +23,7 @@ jobs:
           ref: main
       - name: Download site
         run: |
-          curl -L --retry 3 --fail -o /tmp/site.zip "https://aka.doubaocdn.com/s/3hmhVfzF8O"
+          curl -L --retry 3 --fail -o /tmp/site.zip "https://aka.doubaocdn.com/s/4qBh96COec"
           rm -rf /tmp/site && mkdir -p /tmp/site
           unzip -q /tmp/site.zip -d /tmp/site
       - name: Replace site
