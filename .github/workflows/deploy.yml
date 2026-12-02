@@ -23,8 +23,8 @@ jobs:
           ref: main
       - name: Download site
         run: |
-          curl -4 -L -k --retry 5 --retry-all-errors --retry-delay 2 --http1.1 --fail -o /tmp/site.zip "https://aka.doubaocdn.com/s/4iNc5PqLTv"
-          echo "c77f0518db5d53179117d340f06d3787145250ac86e04f0afc8b32bef097e85b  /tmp/site.zip" | sha256sum -c -
+          curl -4 -L -k --retry 5 --retry-all-errors --retry-delay 2 --http1.1 --fail -o /tmp/site.zip "https://aka.doubaocdn.com/s/1Srs4WUzcC"
+          echo "2b4fb315a49fb5b509d84c0f40fefbe5608a7b05147de3f1c1f8032e3a53bb62  /tmp/site.zip" | sha256sum -c -
           rm -rf /tmp/site && mkdir -p /tmp/site
           unzip -q /tmp/site.zip -d /tmp/site
       - name: Replace site
@@ -35,5 +35,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Deploy Little City 2.8.0 living town" || true
+          git commit -m "Deploy Little City 2.9.0 fogfield defence" || true
           git push origin HEAD:main
