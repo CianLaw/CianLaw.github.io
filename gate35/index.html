@@ -2897,7 +2897,8 @@ body.mirrorPad #touch .pad.right{right:auto;left:14px;align-items:flex-start}
         tReflection: {value: reflectionRT.texture},
         uResolution: {value: new THREE.Vector2(rw, rh)},
         uTextureMatrix: {value: new THREE.Matrix4()},
-        uOpacity: {value: 0.36}
+        uOpacity: {value: 0.36},
+        uTime: {value: 0.0}
       },
       vertexShader: [
         'uniform mat4 uTextureMatrix;',
@@ -2914,10 +2915,19 @@ body.mirrorPad #touch .pad.right{right:auto;left:14px;align-items:flex-start}
         'uniform sampler2D tReflection;',
         'uniform vec2 uResolution;',
         'uniform float uOpacity;',
+        'uniform float uTime;',
         'varying vec3 vWorld;',
         'varying vec4 vReflectUv;',
         'void main(){',
-        '  vec2 ruv = vReflectUv.xy / vReflectUv.w;',
+        '  float t = uTime;',
+        '  vec2 wp = vWorld.xz;',
+        '  float p1 = sin(wp.y*0.17 + wp.x*0.05 + t*0.55);',
+        '  float p2 = sin(wp.x*0.12 - wp.y*0.065 - t*0.42);',
+        '  float wet = 0.62 + 0.38*smoothstep(-0.35,0.75,p1*0.5+p2*0.5);',
+        '  float r1 = sin(wp.y*2.6 + t*1.9 + sin(wp.x*1.4 + t*0.8));',
+        '  float r2 = sin(wp.x*3.4 - t*2.4 + sin(wp.y*1.8 - t*0.55));',
+        '  vec2 ripple = vec2(r1, r2) * 0.0022 * wet;',
+        '  vec2 ruv = vReflectUv.xy / vReflectUv.w + ripple;',
         '  vec2 tx = 1.0 / uResolution;',
         '  vec3 refl = texture2D(tReflection, ruv).rgb * 0.40;',
         '  refl += texture2D(tReflection, ruv + vec2(tx.x, 0.0)).rgb * 0.15;',
@@ -2925,9 +2935,11 @@ body.mirrorPad #touch .pad.right{right:auto;left:14px;align-items:flex-start}
         '  refl += texture2D(tReflection, ruv + vec2(0.0, tx.y)).rgb * 0.15;',
         '  refl += texture2D(tReflection, ruv - vec2(0.0, tx.y)).rgb * 0.15;',
         '  vec3 V = normalize(cameraPosition - vWorld);',
-        '  float fres = pow(1.0 - clamp(V.y, 0.0, 1.0), 2.5);',
-        '  float a = uOpacity * (0.02 + 0.98 * fres);',
-        '  refl *= vec3(0.94,0.99,1.03);',
+        '  float fres = pow(1.0 - clamp(V.y, 0.0, 1.0), 3.4);',
+        '  float a = uOpacity * (0.03 + 0.97 * fres) * (0.60 + 0.40*wet);',
+        '  refl *= vec3(0.93,0.99,1.05);',
+        '  float glint = pow(max(0.0, sin(wp.y*7.0 + t*2.2 + sin(wp.x*2.1))), 18.0);',
+        '  refl += vec3(0.22,0.40,0.48) * glint * (0.10 + 0.34*wet);',
         '  gl_FragColor = vec4(refl, a);',
         '}'
       ].join('\n'),
@@ -2951,6 +2963,8 @@ body.mirrorPad #touch .pad.right{right:auto;left:14px;align-items:flex-start}
     reflectionPlane.visible = false;
     var kartVisible = kart.root.visible;
     kart.root.visible = false;
+    var wakeVisible = wakeMesh ? wakeMesh.visible : false;
+    if(wakeMesh) wakeMesh.visible = false;
     var p = camera.position;
     var dir = new THREE.Vector3();
     camera.getWorldDirection(dir);
@@ -2983,6 +2997,114 @@ body.mirrorPad #touch .pad.right{right:auto;left:14px;align-items:flex-start}
     floor.visible = true;
     reflectionPlane.visible = true;
     kart.root.visible = kartVisible;
+    if(wakeMesh) wakeMesh.visible = wakeVisible;
+  }
+
+  // ---------------- Kelvin wake / wet-floor water trail ----------------
+  var WAKE_MAX = 56, WAKE_LIFE = 2.6;
+  var wakeTrail = [];
+  var wakeGeo = new THREE.BufferGeometry();
+  var wakePositions = new Float32Array(WAKE_MAX * 2 * 3);
+  var wakeUvs = new Float32Array(WAKE_MAX * 2 * 2);
+  var wakeIndices = new Uint16Array((WAKE_MAX - 1) * 6);
+  for(var wi=0; wi<WAKE_MAX-1; wi++){
+    var a0 = wi*2, a1 = wi*2+1, a2 = (wi+1)*2, a3 = (wi+1)*2+1;
+    wakeIndices[wi*6+0]=a0; wakeIndices[wi*6+1]=a1; wakeIndices[wi*6+2]=a2;
+    wakeIndices[wi*6+3]=a1; wakeIndices[wi*6+4]=a3; wakeIndices[wi*6+5]=a2;
+  }
+  wakeGeo.setAttribute('position', new THREE.BufferAttribute(wakePositions,3).setUsage(THREE.DynamicDrawUsage));
+  wakeGeo.setAttribute('uv', new THREE.BufferAttribute(wakeUvs,2).setUsage(THREE.DynamicDrawUsage));
+  wakeGeo.setIndex(new THREE.BufferAttribute(wakeIndices,1));
+  wakeGeo.setDrawRange(0,0);
+  var wakeMat = new THREE.ShaderMaterial({
+    uniforms: {
+      uTime: {value: 0.0},
+      uOpacity: {value: 0.0}
+    },
+    vertexShader: [
+      'varying vec2 vUv;',
+      'void main(){',
+      '  vUv = uv;',
+      '  gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0);',
+      '}'
+    ].join('\n'),
+    fragmentShader: [
+      'uniform float uTime;',
+      'uniform float uOpacity;',
+      'varying vec2 vUv;',
+      'void main(){',
+      '  float s = vUv.x * 2.0 - 1.0;',
+      '  float edge = abs(s);',
+      '  float age = vUv.y;',
+      '  float arm = smoothstep(0.86,0.94,edge) * (1.0 - smoothstep(0.96,1.0,edge));',
+      '  float crest = pow(max(0.0, sin(age*34.0 - uTime*2.2 + edge*6.0)), 6.0);',
+      '  float body = (1.0 - smoothstep(0.0,0.92,edge)) * crest;',
+      '  float foam = smoothstep(0.22,0.0,age) * (0.45 + 0.55*sin(edge*22.0 + age*12.0));',
+      '  float fade = 1.0 - smoothstep(0.68,1.0,age);',
+      '  float alpha = (arm*0.95 + body*0.30 + foam*0.55) * fade * uOpacity;',
+      '  vec3 col = mix(vec3(0.10,0.32,0.42), vec3(0.88,0.97,1.0), foam*0.70);',
+      '  gl_FragColor = vec4(col, alpha);',
+      '}'
+    ].join('\n'),
+    transparent: true,
+    depthWrite: false,
+    depthTest: true,
+    side: THREE.DoubleSide,
+    blending: THREE.NormalBlending
+  });
+  var wakeMesh = new THREE.Mesh(wakeGeo, wakeMat);
+  wakeMesh.frustumCulled = false;
+  wakeMesh.renderOrder = 3;
+  wakeMesh.visible = false;
+  world.add(wakeMesh);
+
+  function updateWake(dt){
+    if(!wakeMesh) return;
+    var speed = car.vel.length();
+    var fwdSpeed = car.vel.x*Math.sin(car.heading) + car.vel.y*Math.cos(car.heading);
+    for(var i=0; i<wakeTrail.length; i++) wakeTrail[i].age += dt;
+    while(wakeTrail.length && wakeTrail[0].age > WAKE_LIFE) wakeTrail.shift();
+    if(state === 'play' && speed > 2.5 && fwdSpeed > 1.0){
+      var fx = Math.sin(car.heading), fz = Math.cos(car.heading);
+      var rx = car.pos.x - fx*0.85, rz = car.pos.z - fz*0.85;
+      var last = wakeTrail[wakeTrail.length-1];
+      if(!last || Math.sqrt((rx-last.x)*(rx-last.x)+(rz-last.z)*(rz-last.z)) > 0.18 || elapsed-last.t > 0.045){
+        wakeTrail.push({x:rx,z:rz,dx:fx,dz:fz,age:0,t:elapsed});
+        if(wakeTrail.length > WAKE_MAX) wakeTrail.shift();
+      }
+    }
+    var n = wakeTrail.length;
+    if(n < 2){
+      wakeGeo.setDrawRange(0,0);
+      wakeMesh.visible = false;
+      wakeMat.uniforms.uOpacity.value = 0;
+      return;
+    }
+    wakeMesh.visible = true;
+    for(var j=0; j<n; j++){
+      var p = wakeTrail[j];
+      var ageN = Math.min(1, p.age / WAKE_LIFE);
+      var width = 0.52 + ageN * 3.6;
+      var px = -p.dz, pz = p.dx;
+      var lx = p.x + px*width, lz = p.z + pz*width;
+      var rx2 = p.x - px*width, rz2 = p.z - pz*width;
+      var vi = j*6;
+      wakePositions[vi+0]=lx; wakePositions[vi+1]=0.014; wakePositions[vi+2]=lz;
+      wakePositions[vi+3]=rx2; wakePositions[vi+4]=0.014; wakePositions[vi+5]=rz2;
+      var ui = j*4;
+      wakeUvs[ui+0]=0.0; wakeUvs[ui+1]=ageN;
+      wakeUvs[ui+2]=1.0; wakeUvs[ui+3]=ageN;
+    }
+    wakeGeo.attributes.position.needsUpdate = true;
+    wakeGeo.attributes.uv.needsUpdate = true;
+    wakeGeo.setDrawRange(0, (n-1)*6);
+    wakeMat.uniforms.uTime.value = elapsed;
+    wakeMat.uniforms.uOpacity.value = Math.min(0.72, 0.20 + speed*0.022);
+  }
+
+  function clearWake(){
+    wakeTrail.length = 0;
+    if(wakeMesh){ wakeMesh.visible = false; wakeMat.uniforms.uOpacity.value = 0; }
   }
 
   // soft contact shading where the polished floor meets the wall
@@ -4161,6 +4283,7 @@ body.mirrorPad #touch .pad.right{right:auto;left:14px;align-items:flex-start}
     shake = 0;
     hitCool = 0;
     lastBeep = -1;
+    clearWake();
     camPos.set(0, 3.4, START_Z + 8);
     document.body.classList.remove('playing');
   }
@@ -4470,6 +4593,8 @@ body.mirrorPad #touch .pad.right{right:auto;left:14px;align-items:flex-start}
       kart.root.rotation.y = car.heading;
     }
 
+    updateWake(dt);
+    if(reflectionPlane) reflectionPlane.material.uniforms.uTime.value = elapsed;
     updateCamera(dt);
     updateHUD();
 
