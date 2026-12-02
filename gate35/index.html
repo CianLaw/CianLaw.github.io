@@ -191,6 +191,17 @@ h1 small{display:block;font-size:clamp(20px,4.6vw,28px);letter-spacing:.02em;fon
 .raceActions{display:flex;gap:9px;align-items:stretch;justify-content:center}
 .raceActions .btn2{flex:1;margin-top:0;padding:13px 18px;font-size:14px}
 .raceActions .btnGhost{flex:0 0 auto;margin:0;padding:13px 18px}
+/* ---------- coast countdown + boost toast ---------- */
+.countdown{position:fixed;inset:0;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;pointer-events:none;background:radial-gradient(62% 55% at 50% 45%,rgba(3,16,26,.34) 0%,rgba(3,16,26,.10) 55%,rgba(3,16,26,0) 75%)}
+.countdown.hidden{display:none}
+.cdNum{font-size:clamp(82px,17vw,150px);line-height:.9;font-weight:900;letter-spacing:-.05em;color:#fff;text-shadow:0 0 34px rgba(32,235,235,.7),0 12px 44px rgba(0,0,0,.45);font-variant-numeric:tabular-nums}
+.cdNum.pop{animation:cdPop .36s cubic-bezier(.2,1.1,.3,1) both}
+.cdNum.go{color:#30f0e6;font-size:clamp(62px,13vw,112px);letter-spacing:.06em;text-shadow:0 0 42px rgba(32,235,235,.95),0 12px 44px rgba(0,0,0,.4)}
+@keyframes cdPop{0%{transform:scale(1.12)}100%{transform:scale(1)}}
+.cdLabel{font-size:11px;font-weight:900;letter-spacing:.20em;color:#bff6f5;background:rgba(5,26,36,.62);border:1px solid rgba(71,240,235,.38);border-radius:999px;padding:6px 14px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#boostToast{position:fixed;left:50%;top:21%;transform:translate(-50%,8px);z-index:7;padding:7px 14px;border-radius:999px;background:linear-gradient(180deg,rgba(62,245,236,.94),rgba(12,180,196,.9));color:#043037;font-size:12px;font-weight:900;letter-spacing:.10em;box-shadow:0 10px 26px rgba(4,170,185,.35);opacity:0;pointer-events:none}
+#boostToast.show{opacity:1;transform:translate(-50%,0)}
+@media (max-height:700px){#boostToast{top:27%}}
 @media (max-height:640px){.raceCard{padding:16px 18px 18px}.raceMedal{width:72px;height:72px;margin:10px auto 0}.raceMedal span{font-size:30px}.raceCard h2{font-size:23px}.raceList{margin:11px 0 13px}.raceList .row{padding:7px 9px}}
 
 
@@ -534,6 +545,11 @@ body.touchMode .pcBadge{display:none}
     </div>
   </div>
 </div>
+<div id="countdown" class="countdown hidden">
+  <div class="cdNum" id="cdNum">3</div>
+  <div class="cdLabel" id="cdLabel">COAST 4P · 准备发车</div>
+</div>
+<div id="boostToast">氮气 +50%</div>
 <div id="custom" class="overlay hidden">
   <div class="panel">
     <div class="settingsCard">
@@ -625,8 +641,17 @@ body.touchMode .pcBadge{display:none}
           <div class="settingDesc">影响撞锥桶、行李车后的回弹和震屏强度。</div>
         </div>
         <div class="settingRow">
+          <div class="setLabel"><span>对手 AI</span></div>
+          <div class="seg wrap" data-setting="ai">
+            <button type="button" data-ai="easy">休闲</button>
+            <button type="button" data-ai="normal" class="on">标准</button>
+            <button type="button" data-ai="hard">挑战</button>
+          </div>
+          <div class="settingDesc">只影响「海岸四人赛」的 3 台 AI 速度；机场计时赛不受影响。</div>
+        </div>
+        <div class="settingRow">
           <div class="setLabel"><span>玩法说明</span></div>
-          <div class="settingDesc">漂移集气 → 氮气冲刺；撞障碍会掉速。电脑端用键盘，手机端用触屏按钮/方向盘。按 Esc 可暂停。</div>
+          <div class="settingDesc">3-2-1 倒计时后发车；漂移集气 → 氮气冲刺。海岸赛道上有 3 条氮气加速带。电脑端用键盘，手机端用触屏按钮/方向盘。按 Esc 可暂停。</div>
         </div>
       </div>
 
@@ -4087,6 +4112,7 @@ body.touchMode .pcBadge{display:none}
   scene.add(raceWorld);
   var raceColliders = [];
   var raceBots = [];
+  var boostPads = [];
   var raceStartGate = null, raceFinishGate = null;
 
   (function buildCoastWorld(){
@@ -4331,6 +4357,67 @@ body.touchMode .pcBadge{display:none}
         cone.position.set(x,0.31,z); cone.castShadow=true; raceWorld.add(cone);
         raceColliders.push({x:x,z:z,hx:0.24,hz:0.24});
       });
+    });
+
+    // nitro boost strips on the coast straight
+    var boostTex = makeTex(128,256,function(ctx,w,h){
+      ctx.clearRect(0,0,w,h);
+      ctx.fillStyle = 'rgba(3,23,32,.42)';
+      ctx.fillRect(8,8,w-16,h-16);
+      ctx.fillStyle = 'rgba(35,220,220,.14)';
+      ctx.fillRect(10,10,w-20,h-20);
+      ctx.strokeStyle = 'rgba(63,244,238,.92)';
+      ctx.lineWidth = 5;
+      ctx.strokeRect(8,8,w-16,h-16);
+      for(var a=0;a<3;a++){
+        var cy = 42 + a*64;
+        ctx.beginPath();
+        ctx.moveTo(w*0.22, cy+34);
+        ctx.lineTo(w*0.5, cy);
+        ctx.lineTo(w*0.78, cy+34);
+        ctx.lineWidth = 13;
+        ctx.strokeStyle = a===1 ? '#a7fdff' : '#39e9e3';
+        ctx.stroke();
+      }
+    });
+    var boostLabelTex = makeTex(256,80,function(ctx,w,h){
+      ctx.clearRect(0,0,w,h);
+      ctx.fillStyle = 'rgba(4,24,34,.56)';
+      ctx.fillRect(6,12,w-12,h-24);
+      ctx.strokeStyle = 'rgba(73,246,239,.72)';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(6,12,w-12,h-24);
+      ctx.font = '900 30px -apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#b6fffd';
+      ctx.fillText('NITRO', w/2, h/2+2);
+    });
+
+    [1980,1840,1700].forEach(function(z,idx){
+      var mat = new THREE.MeshBasicMaterial({map:boostTex, transparent:true, opacity:0.92, depthWrite:false, blending:THREE.AdditiveBlending});
+      var padMesh = new THREE.Mesh(new THREE.PlaneGeometry(6.2,7.4), mat);
+      padMesh.rotation.x = -PI/2;
+      padMesh.position.set(0,0.05,z);
+      raceWorld.add(padMesh);
+
+      // glowing nitro gate posts so the strip reads from a distance
+      var gateMat = new THREE.MeshBasicMaterial({color:0x2be7e0, transparent:true, opacity:0.82, blending:THREE.AdditiveBlending, depthWrite:false});
+      [-4.4,4.4].forEach(function(px){
+        var post = new THREE.Mesh(new THREE.CylinderGeometry(0.075,0.075,2.4,8), gateMat);
+        post.position.set(px,1.2,z);
+        raceWorld.add(post);
+      });
+      var bar = new THREE.Mesh(new THREE.BoxGeometry(9.0,0.10,0.10), gateMat);
+      bar.position.set(0,2.42,z);
+      raceWorld.add(bar);
+
+      var labelMat = new THREE.MeshBasicMaterial({map:boostLabelTex, transparent:true, depthWrite:false});
+      var label = new THREE.Mesh(new THREE.PlaneGeometry(3.2,0.9), labelMat);
+      label.position.set(0,2.95,z);
+      raceWorld.add(label);
+
+      boostPads.push({mesh:padMesh, x:0, z:z, hw:3.1, hz:3.7, used:false, phase:idx*1.9});
     });
 
     // sunset sky dome (local to the coast scene; airport keeps its bright sky)
@@ -4942,7 +5029,7 @@ body.touchMode .pcBadge{display:none}
   var DEFAULT_CFG = {
     size:'m', side:'right', alpha:100, color:'blue',
     quality:(isTouch ? 'high' : 'ultra'), fps:'60', keyboard:'both', control:'buttons',
-    sensitivity:100, time:35, collision:'normal', shake:'on', map:'airport'
+    sensitivity:100, time:35, collision:'normal', shake:'on', map:'airport', ai:'normal'
   };
   var customCfg = Object.assign({}, DEFAULT_CFG);
   try{
@@ -4959,6 +5046,7 @@ body.touchMode .pcBadge{display:none}
       if(typeof savedCfg.sensitivity === 'number') customCfg.sensitivity = Math.max(70, Math.min(140, savedCfg.sensitivity));
       if([30,35,45].indexOf(Number(savedCfg.time)) >= 0) customCfg.time = Number(savedCfg.time);
       if(['light','normal','hard'].indexOf(savedCfg.collision) >= 0) customCfg.collision = savedCfg.collision;
+      if(['easy','normal','hard'].indexOf(savedCfg.ai) >= 0) customCfg.ai = savedCfg.ai;
       if(['on','off'].indexOf(savedCfg.shake) >= 0) customCfg.shake = savedCfg.shake;
       if(['airport','coast'].indexOf(savedCfg.map) >= 0) customCfg.map = savedCfg.map;
     }
@@ -5044,6 +5132,10 @@ body.touchMode .pcBadge{display:none}
     applyControlMode();
     applyFrameCap();
     applyQuality();
+    if(currentMap === 'coast'){
+      var leadNow = document.getElementById('lobbyLead');
+      if(leadNow) leadNow.textContent = coastLeadText();
+    }
   }
 
   function markOn(sel, attr, value){
@@ -5060,6 +5152,7 @@ body.touchMode .pcBadge{display:none}
     markOn('[data-control]', 'data-control', customCfg.control);
     markOn('[data-time]', 'data-time', customCfg.time);
     markOn('[data-collision]', 'data-collision', customCfg.collision);
+    markOn('[data-ai]', 'data-ai', customCfg.ai);
     markOn('[data-shake]', 'data-shake', customCfg.shake);
     var alpha = document.getElementById('alphaRange');
     if(alpha) alpha.value = String(customCfg.alpha);
@@ -5086,6 +5179,7 @@ body.touchMode .pcBadge{display:none}
 
   var customPrevState = null;
   function openCustom(tab){
+    if(state === 'countdown') return;
     var panel = document.getElementById('custom');
     if(!panel.classList.contains('hidden')){ setSettingsTab(tab || 'visual'); return; }
     customPrevState = state;
@@ -5181,6 +5275,9 @@ body.touchMode .pcBadge{display:none}
   document.querySelectorAll('#custom [data-collision]').forEach(function(b){
     b.addEventListener('click', function(){ customCfg.collision = this.getAttribute('data-collision'); applyCfg(); saveCfg(); syncCfg(); });
   });
+  document.querySelectorAll('#custom [data-ai]').forEach(function(b){
+    b.addEventListener('click', function(){ customCfg.ai = this.getAttribute('data-ai'); applyCfg(); saveCfg(); syncCfg(); });
+  });
   document.querySelectorAll('#custom [data-shake]').forEach(function(b){
     b.addEventListener('click', function(){ customCfg.shake = this.getAttribute('data-shake'); applyCfg(); saveCfg(); syncCfg(); });
   });
@@ -5220,6 +5317,103 @@ body.touchMode .pcBadge{display:none}
   var airportSky = scene.background.clone();
   var airportFogColor = scene.fog.color.clone();
   var airportFogNear = scene.fog.near, airportFogFar = scene.fog.far;
+
+  var boostToastTimer = 0;
+  function resetBoostPads(){
+    boostPads.forEach(function(pad){
+      pad.used = false;
+      if(pad.mesh && pad.mesh.material) pad.mesh.material.opacity = 0.92;
+    });
+    var toast = document.getElementById('boostToast');
+    if(toast){ toast.classList.remove('show'); }
+    if(boostToastTimer){ clearTimeout(boostToastTimer); boostToastTimer = 0; }
+  }
+
+  function showBoostToast(){
+    var toast = document.getElementById('boostToast');
+    if(!toast) return;
+    toast.textContent = '氮气 +50%';
+    toast.classList.remove('show');
+    void toast.offsetWidth;
+    toast.classList.add('show');
+    if(boostToastTimer) clearTimeout(boostToastTimer);
+    boostToastTimer = setTimeout(function(){ toast.classList.remove('show'); boostToastTimer = 0; }, 1000);
+  }
+
+  function checkBoostPads(){
+    if(currentMap !== 'coast' || state !== 'play') return;
+    for(var i=0;i<boostPads.length;i++){
+      var pad = boostPads[i];
+      if(pad.used) continue;
+      if(car.pos.z < pad.z + pad.hz && car.pos.z > pad.z - pad.hz && Math.abs(car.pos.x - pad.x) < pad.hw){
+        pad.used = true;
+        if(pad.mesh && pad.mesh.material) pad.mesh.material.opacity = 0.18;
+        car.charge = Math.min(1, car.charge + 0.5);
+        if(car.vel.length() > 5) car.vel.multiplyScalar(1.06);
+        showBoostToast();
+        Sound.beep(760, 0.10);
+        break;
+      }
+    }
+  }
+
+  var cdEndAt = 0, cdShown = -1, cdToken = 0;
+  function setCdNumber(n){
+    var num = document.getElementById('cdNum');
+    if(!num) return;
+    var isGo = (n <= 0);
+    num.textContent = isGo ? 'GO!' : String(n);
+    num.classList.toggle('go', isGo);
+    num.classList.remove('pop');
+    void num.offsetWidth;
+    num.classList.add('pop');
+  }
+
+  function hideCountdown(){
+    cdToken++;
+    var box = document.getElementById('countdown');
+    if(box) box.classList.add('hidden');
+  }
+
+  function startCoastCountdown(){
+    state = 'countdown';
+    cdToken++;
+    cdEndAt = performance.now() + 3000;
+    cdShown = 3;
+    var box = document.getElementById('countdown');
+    var label = document.getElementById('cdLabel');
+    if(label) label.textContent = 'COAST 4P · 准备发车';
+    if(box) box.classList.remove('hidden');
+    setCdNumber(3);
+    Sound.beep(520, 0.11);
+  }
+
+  function updateCountdown(){
+    if(state !== 'countdown') return;
+    var remain = (cdEndAt - performance.now()) / 1000;
+    if(remain > 0){
+      var n = Math.ceil(remain);
+      if(n !== cdShown && n > 0){
+        cdShown = n;
+        setCdNumber(n);
+        Sound.beep(520, 0.10);
+      }
+    }else if(cdShown !== 0){
+      cdShown = 0;
+      setCdNumber(0);
+      var goLabel = document.getElementById('cdLabel');
+      if(goLabel) goLabel.textContent = 'COAST 4P · 出发！';
+      Sound.beep(880, 0.18);
+      state = 'play';
+      var token = cdToken;
+      setTimeout(function(){
+        if(token === cdToken){
+          var box = document.getElementById('countdown');
+          if(box) box.classList.add('hidden');
+        }
+      }, 460);
+    }
+  }
 
   function resetRaceBots(){
     raceBots.forEach(function(b){
@@ -5339,6 +5533,14 @@ body.touchMode .pcBadge{display:none}
     if(raceFinishGate) raceFinishGate.scale.x = sx;
   }
 
+  function aiDifficultyLabel(){
+    return customCfg.ai === 'easy' ? '休闲' : (customCfg.ai === 'hard' ? '挑战' : '标准');
+  }
+
+  function coastLeadText(){
+    return '海岸高速四人赛。你和 3 台 AI 同场，先冲线者获胜；途中有 3 条氮气加速带。AI：' + aiDifficultyLabel() + '。';
+  }
+
   function setMap(map, silent){
     if(map !== 'coast') map = 'airport';
     currentMap = map;
@@ -5372,7 +5574,7 @@ body.touchMode .pcBadge{display:none}
     if(map === 'coast'){
       title.innerHTML = '海岸<em>4</em>人赛<small>先冲线的人获胜</small>';
       kickerA.textContent = 'COAST'; kickerB.textContent = '四人竞速';
-      lead.textContent = '海岸高速公路四人赛。三台对手 AI 同场发车，谁先冲过终点谁赢；用漂移和氮气抢下第一。';
+      lead.textContent = coastLeadText();
       tags.innerHTML = '<span>4 人同场</span><span>先到先胜</span><span>海岸 · 645 m</span>';
       menuTitle.textContent = '准备发车';
       startBtn.textContent = '开始比赛';
@@ -5437,6 +5639,8 @@ body.touchMode .pcBadge{display:none}
     playerFinishTime = null;
     raceWinnerKey = '';
     raceVictoryFocus = null;
+    hideCountdown();
+    resetBoostPads();
     resetRaceBots();
     topSpeed = 0;
     shake = 0;
@@ -5452,7 +5656,11 @@ body.touchMode .pcBadge{display:none}
   function startGame(){
     Sound.init(); Sound.resume();
     resetGame();
-    state = 'play';
+    if(currentMap === 'coast'){
+      startCoastCountdown();
+    }else{
+      state = 'play';
+    }
     document.body.classList.add('playing');
     document.getElementById('start').classList.add('hidden');
     document.getElementById('result').classList.add('hidden');
@@ -5517,9 +5725,10 @@ body.touchMode .pcBadge{display:none}
 
   function updateRace(dt){
     if(currentMap !== 'coast' || state !== 'play' || raceFinished) return;
+    var aiMul = customCfg.ai === 'easy' ? 0.86 : (customCfg.ai === 'hard' ? 1.14 : 1);
     for(var i=0;i<raceBots.length;i++){
       var b = raceBots[i];
-      b.v = Math.min(b.baseSpeed, b.v + 5.6*dt);
+      b.v = Math.min(b.baseSpeed*aiMul, b.v + 5.6*aiMul*dt);
       b.z -= b.v*dt;
       var lane = b.baseX + Math.sin(raceTime*0.58 + b.phase)*0.52;
       b.root.position.set(lane, 0, b.z);
@@ -5588,7 +5797,10 @@ body.touchMode .pcBadge{display:none}
   }
 
   function updateCar(dt){
-    if(currentMap === 'coast') raceTime += dt;
+    if(currentMap === 'coast'){
+      raceTime += dt;
+      checkBoostPads();
+    }
     tmpFwd.set(Math.sin(car.heading), Math.cos(car.heading));
     var f = car.vel.dot(tmpFwd);
     var steer = Math.abs(input.steerAxis) > 0.03 ? input.steerAxis : ((input.left ? 1 : 0) - (input.right ? 1 : 0));
@@ -5849,6 +6061,9 @@ body.touchMode .pcBadge{display:none}
       mv.mesh.rotation.y = (Math.cos(elapsed*0.24 + mv.phase) >= 0) ? 0 : PI;
     }
 
+    if(state === 'countdown'){
+      updateCountdown();
+    }
     if(state === 'play'){
       updateCar(dt);
       if(currentMap === 'coast') updateRace(dt);
