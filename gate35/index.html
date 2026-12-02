@@ -3894,21 +3894,27 @@ body.mirrorPad #touch .pad.right{right:auto;left:14px;align-items:flex-start}
     // wheels: chunky off-road tires, five-spoke rims, brake discs and mud flaps
     function makeWheel(x,z,isFront){
       var g = new THREE.Group(); g.position.set(x,0.40,z);
-      if(!isFront) g.rotation.y = x>0 ? 0.24 : -0.24;
+      if(!isFront) g.rotation.y = x>0 ? 0.46 : -0.46;
       var spin = new THREE.Group(); g.add(spin);
-      var tireGeo = new THREE.CylinderGeometry(0.40,0.40,0.30,36,1,false);
+      var tireProfile = [
+        new THREE.Vector2(0.20,-0.15),
+        new THREE.Vector2(0.34,-0.15),
+        new THREE.Vector2(0.395,-0.125),
+        new THREE.Vector2(0.408,-0.055),
+        new THREE.Vector2(0.408,0.055),
+        new THREE.Vector2(0.395,0.125),
+        new THREE.Vector2(0.34,0.15),
+        new THREE.Vector2(0.20,0.15)
+      ];
+      var tireGeo = new THREE.LatheGeometry(tireProfile, 36);
       tireGeo.rotateZ(PI/2);
       var tire = new THREE.Mesh(tireGeo, M.tire); tire.castShadow = true; spin.add(tire);
-      // clean round sidewall, with a single subtle shoulder ring
-      var shoulderGeo = new THREE.TorusGeometry(0.345,0.040,8,32);
-      shoulderGeo.rotateY(PI/2);
-      var shoulder = new THREE.Mesh(shoulderGeo, new THREE.MeshStandardMaterial({color:0x202528, roughness:0.9, metalness:0.04}));
-      spin.add(shoulder);
-      // rounded sidewall lips at both edges, so the tire does not read as a flat black box
-      var lipMat = new THREE.MeshStandardMaterial({color:0x2b3135, roughness:0.92, metalness:0.03});
-      [-0.145,0.145].forEach(function(offX){
-        var lipGeo = new THREE.TorusGeometry(0.335,0.030,7,28); lipGeo.rotateY(PI/2);
-        var lip = new THREE.Mesh(lipGeo, lipMat); lip.position.x = offX; spin.add(lip);
+      // closed sidewall faces (inside the rim, not an extra ring around the tyre)
+      [1,-1].forEach(function(sign){
+        var sidewall = new THREE.Mesh(new THREE.CircleGeometry(0.205,28), M.tire);
+        sidewall.position.x = sign*0.1515;
+        sidewall.rotation.y = sign>0 ? PI/2 : -PI/2;
+        spin.add(sidewall);
       });
       // rim + five spokes
       var rimGeo = new THREE.CylinderGeometry(0.15,0.15,0.32,28);
@@ -3924,16 +3930,18 @@ body.mirrorPad #touch .pad.right{right:auto;left:14px;align-items:flex-start}
       }
       var cap = new THREE.Mesh(new THREE.CylinderGeometry(0.072,0.072,0.335,20), M.darkMetal);
       cap.rotateZ(PI/2); spin.add(cap);
-      // rear-facing round sidewall: keeps the wheel from reading as a box in the chase view
+      // sidewall rims sit in the tyre face itself, so there is no extra halo around the wheel
       if(!isFront){
-        var face = new THREE.Mesh(new THREE.CircleGeometry(0.382,36), M.tire);
-        face.position.z = -0.158; face.rotation.y = PI; spin.add(face);
-        var sideRing = new THREE.Mesh(new THREE.TorusGeometry(0.345,0.016,8,32), new THREE.MeshStandardMaterial({color:0x353b3f, roughness:0.85, metalness:0.08}));
-        sideRing.position.z = -0.166; spin.add(sideRing);
-        var hubDisc = new THREE.Mesh(new THREE.CircleGeometry(0.165,26), M.chrome);
-        hubDisc.position.z = -0.172; hubDisc.rotation.y = PI; spin.add(hubDisc);
-        var capFace = new THREE.Mesh(new THREE.CircleGeometry(0.055,18), M.darkMetal);
-        capFace.position.z = -0.18; capFace.rotation.y = PI; spin.add(capFace);
+        [1,-1].forEach(function(sign){
+          var rimFace = new THREE.Mesh(new THREE.CircleGeometry(0.165,26), M.chrome);
+          rimFace.position.x = sign*0.151;
+          rimFace.rotation.y = sign>0 ? PI/2 : -PI/2;
+          spin.add(rimFace);
+          var capFace = new THREE.Mesh(new THREE.CircleGeometry(0.052,18), M.darkMetal);
+          capFace.position.x = sign*0.156;
+          capFace.rotation.y = sign>0 ? PI/2 : -PI/2;
+          spin.add(capFace);
+        });
       }
       var disc = new THREE.Mesh(new THREE.CylinderGeometry(0.18,0.18,0.03,24), new THREE.MeshStandardMaterial({color:0x5e686e, metalness:0.85, roughness:0.35, envMap:envTex}));
       disc.rotateZ(PI/2); disc.position.x = -0.12; spin.add(disc);
