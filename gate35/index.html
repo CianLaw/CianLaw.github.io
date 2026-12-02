@@ -3792,6 +3792,17 @@ body.mirrorPad #touch .pad.right{right:auto;left:14px;align-items:flex-start}
       }
       var cap = new THREE.Mesh(new THREE.CylinderGeometry(0.072,0.072,0.335,20), M.darkMetal);
       cap.rotateZ(PI/2); spin.add(cap);
+      // rear-facing round sidewall: keeps the wheel from reading as a box in the chase view
+      if(!isFront){
+        var face = new THREE.Mesh(new THREE.CircleGeometry(0.382,36), M.tire);
+        face.position.z = 0.158; spin.add(face);
+        var hubFace = new THREE.Mesh(new THREE.CircleGeometry(0.135,24), M.chrome);
+        hubFace.position.z = 0.166; spin.add(hubFace);
+        for(var hs=0; hs<5; hs++){
+          var hb = new THREE.Mesh(new THREE.BoxGeometry(0.035,0.22,0.018), M.chrome);
+          hb.position.z = 0.173; hb.rotation.z = hs/5*TAU; spin.add(hb);
+        }
+      }
       var disc = new THREE.Mesh(new THREE.CylinderGeometry(0.18,0.18,0.03,24), new THREE.MeshStandardMaterial({color:0x5e686e, metalness:0.85, roughness:0.35, envMap:envTex}));
       disc.rotateZ(PI/2); disc.position.x = -0.12; spin.add(disc);
       // red caliper, fixed to the hub
