@@ -23,8 +23,8 @@ jobs:
           ref: main
       - name: Download site
         run: |
-          curl -L --retry 3 --fail -o /tmp/site.zip "https://aka.doubaocdn.com/s/ty9obc4BtV"
-          echo "cbc8dff446fa4e270639efe46a15db16c46bd9753e6056facc291d4bdc734b70  /tmp/site.zip" | sha256sum -c -
+          curl -L --retry 3 --fail -o /tmp/site.zip "https://aka.doubaocdn.com/s/tEtWXNiQUO"
+          echo "3d4603fce3cd827b4ae7b36f404bb768e54070220cd70c70c52777773a4f616a  /tmp/site.zip" | sha256sum -c -
           rm -rf /tmp/site && mkdir -p /tmp/site
           unzip -q /tmp/site.zip -d /tmp/site
       - name: Replace site
@@ -35,5 +35,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Deploy Little City 2.6.0 siege defence" || true
+          git commit -m "Deploy Little City 2.7.0 paper legion" || true
           git push origin HEAD:main
