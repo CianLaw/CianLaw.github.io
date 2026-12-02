@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#efe4d2" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>尸潮防线 · Little City</title>
+    <meta name="description" content="Little City 的独立尸潮防守模式：三种夜晚，箭塔、城墙、兵营和马营。防御工事只在这里出现。" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <script type="module" crossorigin src="./assets/defense-a9bY316G.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
+    <link rel="stylesheet" crossorigin href="./assets/defense-DeF2zZty.css">
+  </head>
+  <body>
+    <div id="defense-app" class="def">
+      <header class="def-top">
+        <button id="def-back" class="def-round def-back" type="button" aria-label="返回">
+          <span aria-hidden="true">←</span>
+        </button>
+        <div class="def-brand">
+          <span class="def-seal" aria-hidden="true">
+            <svg viewBox="0 0 44 44"><path d="M8 10 L36 8 L38 32 L6 34 Z" fill="#d9b07a" stroke="#3a2f2a" stroke-width="2"/><path d="M14 19 C17 12 27 12 30 19 L29 28 L15 29 Z" fill="#f3e9d8" stroke="#3a2f2a" stroke-width="1.6"/><circle cx="19" cy="21" r="2" fill="#a65c45"/><circle cx="26" cy="21" r="2" fill="#a65c45"/><path d="M17 26 L22 24 L27 26" fill="none" stroke="#3a2f2a" stroke-width="1.2"/></svg>
+          </span>
+          <div>
+            <p id="def-kicker">独立防守模式</p>
+            <h1 id="def-title">尸潮防线</h1>
+          </div>
+        </div>
+        <div class="def-actions">
+          <button id="def-sound" class="def-round" type="button" aria-label="声音">♪</button>
+          <button id="def-speed" class="def-round def-speed" type="button" aria-label="切换战斗速度">1×</button>
+          <button id="def-pause" class="def-round" type="button" aria-label="暂停战斗">Ⅱ</button>
+        </div>
+      </header>
+
+      <main class="def-main">
+        <section id="mode-screen" class="mode-screen" aria-label="选择防守模式">
+          <div class="mode-hero">
+            <div class="mode-hero-art" aria-hidden="true">
+              <svg viewBox="0 0 520 230">
+                <path d="M12 44 Q40 16 92 24 Q150 4 214 22 Q284 8 344 28 Q418 12 480 40 Q512 98 488 160 Q498 210 442 216 Q376 232 308 212 Q236 228 174 208 Q104 224 64 194 Q16 170 24 118 Q4 80 12 44 Z" fill="#e8d6b8" stroke="#3a2f2a" stroke-width="2.4"/>
+                <path d="M38 52 Q68 32 112 40 Q164 22 220 38 Q282 26 338 42 Q402 30 458 52 Q482 100 460 150 Q470 192 420 198 Q360 210 298 194 Q232 208 176 190 Q114 202 80 178 Q40 158 48 112 Q32 80 38 52 Z" fill="#d9e2bd" stroke="#3a2f2a" stroke-width="1.7"/>
+                <path d="M52 98 Q132 86 206 96 Q292 84 380 96 Q430 92 456 100 L456 116 Q380 108 292 120 Q206 108 132 122 Q94 118 52 114 Z" fill="#d8c3a0" stroke="#3a2f2a" stroke-width="1.2"/>
+                <path d="M52 156 Q140 144 212 156 Q294 142 382 154 Q430 150 456 158 L456 174 Q382 166 294 178 Q212 164 138 180 Q94 176 52 172 Z" fill="#d8c3a0" stroke="#3a2f2a" stroke-width="1.2"/>
+                <g transform="translate(432 70)">
+                  <rect x="-34" y="0" width="38" height="100" fill="#b7ad99" stroke="#3a2f2a" stroke-width="2"/>
+                  <path d="M-34 0 L-34 -10 L-24 -10 L-24 0 L-14 0 L-14 -10 L-4 -10 L-4 0 L6 0 L6 -10 L16 -10 L16 0" fill="#8d8373" stroke="#3a2f2a" stroke-width="1.2"/>
+                  <path d="M-28 36 L-4 36 L-4 62 L-28 62 Z" fill="#6d4d3e" stroke="#3a2f2a" stroke-width="1"/>
+                  <circle cx="0" cy="-24" r="9" fill="#e4bd62" stroke="#3a2f2a" stroke-width="1.2"/>
+                </g>
+                <g fill="#7c8b7c" stroke="#3a2f2a" stroke-width="1.1">
+                  <path d="M148 106 L156 82 L167 107 L160 107 L160 118 L151 118 L151 107 Z"/>
+                  <path d="M198 116 L205 94 L215 117 L208 117 L208 127 L201 127 L201 117 Z"/>
+                  <path d="M274 112 L282 88 L294 113 L286 113 L286 124 L278 124 L278 113 Z"/>
+                  <path d="M330 102 L338 78 L350 103 L342 103 L342 115 L334 115 L334 103 Z"/>
+                </g>
+                <g fill="#d8b06a" stroke="#3a2f2a" stroke-width="1.2">
+                  <path d="M210 64 L226 34 L244 64 L238 64 L238 82 L216 82 L216 64 Z"/>
+                  <path d="M296 70 L309 45 L324 70 L319 70 L319 86 L302 86 L302 70 Z"/>
+                </g>
+                <g fill="#a65c45" stroke="#3a2f2a" stroke-width="1">
+                  <path d="M286 151 L292 132 L300 151 L296 151 L296 161 L290 161 L290 151 Z"/>
+                  <path d="M350 156 L356 139 L364 156 L360 156 L360 166 L354 166 L354 156 Z"/>
+                </g>
+                <path d="M58 188 Q140 176 240 190 Q340 176 442 190" fill="none" stroke="#3a2f2a" stroke-width="1" opacity=".35"/>
+              </svg>
+            </div>
+            <div class="mode-hero-copy">
+              <p class="eyebrow" id="mode-hero-eyebrow">独立的夜班</p>
+              <h2 id="mode-hero-title">白天建小镇，<br /><span>晚上守城门。</span></h2>
+              <p id="mode-hero-lede">这是独立于正常建造的尸潮模式。箭塔、城墙、兵营、马营只在防线里出现，不会混进你的普通建造抽屉。</p>
+            </div>
+          </div>
+
+          <div class="mode-head">
+            <div>
+              <p class="eyebrow" id="mode-head-eyebrow">选择今晚</p>
+              <h3 id="mode-head-title">今晚守哪一道门？</h3>
+            </div>
+            <span id="mode-count" class="mode-count">3 个模式</span>
+          </div>
+
+          <div id="mode-grid" class="mode-grid"></div>
+
+          <p id="mode-footnote" class="mode-footnote">记录会留在这一台设备上。无尽模式没有胜利，只有“还能再守一波”。</p>
+        </section>
+
+        <section id="battle-screen" class="battle-screen" hidden aria-label="尸潮防线战场">
+          <div class="def-status">
+            <span id="status-mode" class="status-pill">黄昏哨站</span>
+            <span id="status-wave" class="status-pill">准备 · 第 1 波</span>
+            <span id="status-gate" class="status-gate">
+              <i aria-hidden="true">♥</i>
+              <b id="gate-hp">120</b>
+              <span class="gate-track"><i id="gate-fill"></i></span>
+            </span>
+            <span id="status-nails" class="status-nails"><i aria-hidden="true">✦</i> <b>200</b></span>
+          </div>
+
+          <div id="board-wrap" class="board-wrap">
+            <canvas id="board" aria-label="三条车道的纸板防线"></canvas>
+            <div id="wave-banner" class="wave-banner" hidden>
+              <b id="banner-title"></b>
+              <span id="banner-sub"></span>
+            </div>
+            <div id="board-note" class="board-note" hidden></div>
+            <div id="prep-chip" class="prep-chip" hidden></div>
+            <div class="board-tape board-tape-a" aria-hidden="true"></div>
+            <div class="board-tape board-tape-b" aria-hidden="true"></div>
+          </div>
+
+          <footer class="def-dock">
+            <div class="dock-head">
+              <div>
+                <p id="dock-eyebrow" class="eyebrow">DEFENCE WORKS · 只在本模式</p>
+                <h2 id="dock-title">防御工事</h2>
+              </div>
+              <p id="dock-hint" class="dock-hint">选一件，再点空位。</p>
+            </div>
+            <div id="build-cards" class="build-cards" role="group" aria-label="防御建筑"></div>
+            <div class="dock-foot">
+              <button id="raze-toggle" class="mini raze-toggle" type="button">拆除模式</button>
+              <button id="start-wave" class="primary start-wave" type="button">开始第 1 波</button>
+            </div>
+          </footer>
+        </section>
+      </main>
+
+      <div id="overlay" class="overlay" hidden>
+        <div id="overlay-card" class="overlay-card" role="dialog" aria-modal="true"></div>
+      </div>
+      <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    </div>
+  </body>
+</html>
