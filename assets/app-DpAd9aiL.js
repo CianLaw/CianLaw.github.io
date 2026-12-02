@@ -231,8 +231,8 @@ import"./modulepreload-polyfill-P2Xu9kJm.js";import{a as e,c as t,d as n,i as r,
           <div class="panel-head"><b>${f}</b><span>${M(`微信支付 · 人工核验`,`WeChat Pay · checked by hand`)}</span></div>
           <div class="member-pay-grid">
             <div class="member-qr-box">
-              <img class="member-qr" src="./membership/wechat-qr.png" alt="${M(`微信收款码`,`WeChat payment code`)}" width="1120" height="1010" loading="lazy" />
-              <span>${M(`微信扫码`,`Scan with WeChat`)}</span>
+              <img class="member-qr" src="./membership/wechat-qr.png" alt="${M(`微信收款码`,`WeChat payment code`)}" width="1120" height="1010" />
+              <span>${M(`微信扫码 / 长按识别`,`Scan or press and hold`)}</span>
             </div>
             <div class="member-order-box">
               <div class="member-amount"><strong>${s.price}</strong><span>${M(s.period,s.periodEn)}</span></div>
