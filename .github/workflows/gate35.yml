@@ -18,7 +18,7 @@ jobs:
       - name: Fetch game
         run: |
           mkdir -p gate35
-          curl -L --retry 3 --fail -o gate35/index.html "https://aka.doubaocdn.com/s/SKzyViREIF"
+          curl -L --retry 3 --fail -o gate35/index.html "https://aka.doubaocdn.com/s/68KEIcHJfA"
           wc -c gate35/index.html
           sha256sum gate35/index.html
       - name: Commit
@@ -26,5 +26,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add gate35/index.html
-          git commit -m "Gate35: final reverse + visual polish [skip ci]" || exit 0
+          git commit -m "Gate35: round rear wheels, remove square mud flaps [skip ci]" || exit 0
           git push origin HEAD:main
