@@ -4573,30 +4573,31 @@ vec3 seasonSurface(vec3 col, vec3 n, float s, int pat, bool top, inout float pen
       float pd = n2(vW.xz * 0.55 + 17.0) * 0.68 + n2(vW.xz * 2.2 + 4.0) * 0.32;
       pd += (n2(vW.xz * 0.15 + 4.0) - 0.5) * 0.14;
       float pfw = max(fwidth(pd), 1e-4);
-      float pool = smoothstep(0.69 - pfw, 0.69 + pfw, pd + uWet.x * 0.06) * smoothstep(0.42, 0.82, uWet.x);
+      float pool = smoothstep(0.750 - pfw, 0.750 + pfw, pd + uWet.x * 0.025) * smoothstep(0.50, 0.90, uWet.x);
       // A second, narrower sheet in the lowest spots reads as deeper water.
-      float deep = smoothstep(0.76 - pfw, 0.76 + pfw, pd + uWet.x * 0.06) * smoothstep(0.6, 0.95, uWet.x);
-      float sky = smoothstep(0.45, 0.85, fract((vW.x - vW.z) * 1.2 + n2(vW.xz * 1.6) * 0.45));
-      vec3 wetbed = col * vec3(0.30, 0.36, 0.42);
-      vec3 deepWater = vec3(0.10, 0.16, 0.22);
-      vec3 shallowWater = vec3(0.26, 0.39, 0.49);
-      vec3 water = mix(deepWater, shallowWater, 0.12 + (0.5 + 0.5 * sin(pd * 31.0)) * 0.40 + sky * 0.22);
-      water = mix(water, uSnowCol * 0.88, 0.08);
-      water *= mix(1.0, 0.86, deep);
-      float band = abs(pd + uWet.x * 0.06 - 0.69) / pfw;
-      float glint = smoothstep(0.55, 0.95, sky) * smoothstep(0.15, 0.70, band) * 0.24;
-      water = mix(water, uSnowCol * 1.03, glint);
+      float deep = smoothstep(0.825 - pfw, 0.825 + pfw, pd + uWet.x * 0.025) * smoothstep(0.65, 0.98, uWet.x);
+      // Overcast sky reflected in a shallow sheet: one soft cloud mass, never diagonal stripes.
+      float sky = smoothstep(0.35, 0.90, n2(vW.xz * 0.70 + 23.0));
+      vec3 deepWater = vec3(0.12, 0.19, 0.24);
+      vec3 shallowWater = vec3(0.28, 0.40, 0.47);
+      vec3 water = mix(deepWater, shallowWater, clamp(0.10 + 0.34 * deep + 0.18 * sky, 0.0, 1.0));
+      water = mix(water, uSnowCol * 0.90, 0.045);
+      water *= mix(1.0, 0.90, deep);
+      float band = abs(pd + uWet.x * 0.025 - 0.750) / pfw;
+      float glint = smoothstep(0.62, 0.95, sky) * smoothstep(0.45, 0.85, pool) * 0.10;
+      water = mix(water, uSnowCol * 0.98, glint);
       col = mix(col, water, pool);
-      float edge = lineAA(band, 0.20);
-      col = mix(col, uSnowCol * 1.06, edge * 0.48);
-      col = mix(col, col * 0.44, lineAA(band, 0.55) * 0.16);
-      pen += (1.0 - smoothstep(0.65, 1.8, band)) * 0.42 * smoothstep(0.42, 0.82, uWet.x);
-      // The rim of deep water catches a pale line; gooseflesh ripples cross the whole sheet while it rains.
-      pen += deep * 0.10;
+      // The shoreline is wet earth, not a white outline: a dark lip and one quiet pale catch.
+      float edge = lineAA(band, 0.16);
+      col = mix(col, uSnowCol * 1.02, edge * 0.24);
+      col = mix(col, col * 0.50, lineAA(band, 0.60) * 0.22);
+      pen += (1.0 - smoothstep(0.65, 1.8, band)) * 0.24 * smoothstep(0.50, 0.90, uWet.x);
+      pen += deep * 0.07;
       if (uWet.y > 0.0) {
-        float rip = lineAA(abs(fract((vW.x + vW.z) * 2.6 + n2(vW.xz * 3.1) * 0.4) - 0.5), 0.035) * deep * uWet.y * fade(0.25);
-        col = mix(col, uSnowCol * 1.02, rip * 0.55);
-        pen += rip * 0.24;
+        // Raindrops on deep water leave rings; the sheet itself stays calm and flat.
+        float rip = lineAA(abs(fract((vW.x + vW.z) * 2.9 + n2(vW.xz * 3.6) * 0.4) - 0.5), 0.020) * deep * uWet.y * fade(0.22);
+        col = mix(col, uSnowCol * 1.01, rip * 0.28);
+        pen += rip * 0.12;
       }
     }
     // Raindrops striking any open top: a little crown and a ring that opens and fades. This is what
