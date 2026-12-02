@@ -23,7 +23,8 @@ jobs:
           ref: main
       - name: Download site
         run: |
-          curl -L --retry 3 --fail -o /tmp/site.zip "https://aka.doubaocdn.com/s/Dir0gLhchX"
+          curl -L --retry 3 --fail -o /tmp/site.zip "https://aka.doubaocdn.com/s/2zkwOk0QfD"
+          echo "64d9e00b01b824e53b23a460ab87425c3dbd89cba0b8100d69f90b4c931c6be0  /tmp/site.zip" | sha256sum -c -
           rm -rf /tmp/site && mkdir -p /tmp/site
           unzip -q /tmp/site.zip -d /tmp/site
       - name: Replace site
@@ -34,5 +35,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Deploy Little City 2.4.4 portrait top bar" || true
+          git commit -m "Deploy Little City 2.5.0 original farm and rain puddles" || true
           git push origin HEAD:main
