@@ -1573,62 +1573,98 @@ h1 small{display:block;font-size:clamp(20px,4.6vw,28px);letter-spacing:.02em;fon
 
   // ---------------- audio ----------------
   var Sound = (function(){
-    var ctx=null, master=null, engineOsc=null, engineFilt=null, engineGain=null;
-    var driftGain=null, nitroGain=null, muted=false;
+    var ctx=null, master=null, motorFilt=null, motorGain=null, whineGain=null;
+    var motorA=null, motorB=null, whine=null;
+    var windGain=null, driftGain=null, nitroGain=null, muted=false;
+    var BASE_VOLUME = 0.42;
+
     function init(){
       if(ctx) return;
       try{
         ctx = new (window.AudioContext || window.webkitAudioContext)();
-        master = ctx.createGain(); master.gain.value = muted ? 0 : 0.55; master.connect(ctx.destination);
-        engineOsc = ctx.createOscillator(); engineOsc.type = 'sawtooth'; engineOsc.frequency.value = 44;
-        engineFilt = ctx.createBiquadFilter(); engineFilt.type='lowpass'; engineFilt.frequency.value=420;
-        engineGain = ctx.createGain(); engineGain.gain.value = 0.04;
-        engineOsc.connect(engineFilt); engineFilt.connect(engineGain); engineGain.connect(master);
-        engineOsc.start();
+        master = ctx.createGain(); master.gain.value = muted ? 0 : BASE_VOLUME;
+        // a gentle compressor keeps layered noise from clipping or sounding harsh
+        var comp = ctx.createDynamicsCompressor();
+        comp.threshold.value = -24; comp.knee.value = 20; comp.ratio.value = 3.5;
+        comp.attack.value = 0.025; comp.release.value = 0.3;
+        master.connect(comp); comp.connect(ctx.destination);
+
+        // smooth electric-motor layer: triangle fundamental + sine harmonic
+        motorFilt = ctx.createBiquadFilter(); motorFilt.type = 'lowpass';
+        motorFilt.frequency.value = 620; motorFilt.Q.value = 0.55;
+        motorGain = ctx.createGain(); motorGain.gain.value = 0;
+        motorFilt.connect(motorGain); motorGain.connect(master);
+        motorA = ctx.createOscillator(); motorA.type = 'triangle'; motorA.frequency.value = 36;
+        motorB = ctx.createOscillator(); motorB.type = 'sine'; motorB.frequency.value = 73; motorB.detune.value = 3;
+        motorA.connect(motorFilt); motorB.connect(motorFilt); motorA.start(); motorB.start();
+
+        // faint high motor whine, only a shimmer — no piercing sawtooth
+        whine = ctx.createOscillator(); whine.type = 'sine'; whine.frequency.value = 260;
+        whineGain = ctx.createGain(); whineGain.gain.value = 0;
+        whine.connect(whineGain); whineGain.connect(master); whine.start();
+
+        // soft pink-ish rolling/wind noise
         var buf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
         var data = buf.getChannelData(0);
-        for(var i=0;i<data.length;i++) data[i] = Math.random()*2-1;
-        var ds = ctx.createBufferSource(); ds.buffer = buf; ds.loop = true;
-        var df = ctx.createBiquadFilter(); df.type='bandpass'; df.frequency.value=1100; df.Q.value=1.1;
-        driftGain = ctx.createGain(); driftGain.gain.value = 0;
-        ds.connect(df); df.connect(driftGain); driftGain.connect(master); ds.start();
-        var ns = ctx.createBufferSource(); ns.buffer = buf; ns.loop = true;
-        var nf = ctx.createBiquadFilter(); nf.type='highpass'; nf.frequency.value=1900;
-        nitroGain = ctx.createGain(); nitroGain.gain.value = 0;
-        ns.connect(nf); nf.connect(nitroGain); nitroGain.connect(master); ns.start();
+        var last = 0;
+        for(var i=0;i<data.length;i++){
+          last = last*0.76 + (Math.random()*2-1)*0.24;
+          data[i] = Math.max(-1, Math.min(1, last*1.7));
+        }
+        function noiseLayer(type, freq, q, gainNode){
+          var s = ctx.createBufferSource(); s.buffer = buf; s.loop = true;
+          var f = ctx.createBiquadFilter(); f.type = type; f.frequency.value = freq; f.Q.value = q;
+          var g = ctx.createGain(); g.gain.value = 0;
+          s.connect(f); f.connect(g); g.connect(master); s.start();
+          return g;
+        }
+        windGain = noiseLayer('lowpass', 520, 0.35, null);
+        driftGain = noiseLayer('bandpass', 680, 0.7, null);
+        nitroGain = noiseLayer('bandpass', 980, 0.55, null);
       }catch(e){ ctx = null; }
     }
+
     function resume(){ if(ctx && ctx.state === 'suspended') ctx.resume(); }
+
     function update(speed, drifting, nitro, active){
       if(!ctx) return;
       var t = ctx.currentTime;
-      engineOsc.frequency.setTargetAtTime(44 + speed*2.9, t, 0.08);
-      engineFilt.frequency.setTargetAtTime(380 + speed*16, t, 0.1);
-      engineGain.gain.setTargetAtTime(active ? (0.035 + Math.min(speed,150)*0.0014) : 0, t, 0.12);
-      driftGain.gain.setTargetAtTime((active && drifting) ? 0.055 : 0, t, 0.15);
-      nitroGain.gain.setTargetAtTime((active && nitro) ? 0.07 : 0, t, 0.1);
+      var rev = 36 + Math.min(speed, 160)*1.16;
+      var load = Math.min(1, speed/150);
+      motorA.frequency.setTargetAtTime(rev, t, 0.12);
+      motorB.frequency.setTargetAtTime(rev*2.02, t, 0.12);
+      whine.frequency.setTargetAtTime(rev*3.4, t, 0.14);
+      motorFilt.frequency.setTargetAtTime(480 + speed*3.2, t, 0.12);
+      motorGain.gain.setTargetAtTime(active ? (0.024 + load*0.007) : 0, t, 0.14);
+      whineGain.gain.setTargetAtTime(active ? (0.0025 + load*0.003) : 0, t, 0.16);
+      windGain.gain.setTargetAtTime(active ? (0.004 + load*0.009) : 0, t, 0.16);
+      driftGain.gain.setTargetAtTime((active && drifting) ? 0.026 : 0, t, 0.18);
+      nitroGain.gain.setTargetAtTime((active && nitro) ? 0.034 : 0, t, 0.12);
     }
+
     function beep(freq, dur){
       if(!ctx || muted) return;
       var o = ctx.createOscillator(), g = ctx.createGain();
       o.type = 'sine'; o.frequency.value = freq;
       g.gain.setValueAtTime(0.0001, ctx.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.22, ctx.currentTime+0.02);
+      g.gain.exponentialRampToValueAtTime(0.075, ctx.currentTime+0.025);
       g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime+dur);
-      o.connect(g); g.connect(master); o.start(); o.stop(ctx.currentTime+dur+0.02);
+      o.connect(g); g.connect(master); o.start(); o.stop(ctx.currentTime+dur+0.03);
     }
+
     function thud(){
       if(!ctx || muted) return;
       var o = ctx.createOscillator(), g = ctx.createGain();
-      o.type='triangle'; o.frequency.setValueAtTime(110, ctx.currentTime);
-      o.frequency.exponentialRampToValueAtTime(55, ctx.currentTime+0.16);
-      g.gain.setValueAtTime(0.14, ctx.currentTime);
+      o.type='triangle'; o.frequency.setValueAtTime(92, ctx.currentTime);
+      o.frequency.exponentialRampToValueAtTime(46, ctx.currentTime+0.16);
+      g.gain.setValueAtTime(0.09, ctx.currentTime);
       g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime+0.2);
       o.connect(g); g.connect(master); o.start(); o.stop(ctx.currentTime+0.22);
     }
+
     function toggle(){
       muted = !muted;
-      if(master) master.gain.value = muted ? 0 : 0.55;
+      if(master) master.gain.value = muted ? 0 : BASE_VOLUME;
       return muted;
     }
     return {init:init, resume:resume, update:update, beep:beep, thud:thud, toggle:toggle};
@@ -1902,7 +1938,7 @@ h1 small{display:block;font-size:clamp(20px,4.6vw,28px);letter-spacing:.02em;fon
     var sec = Math.ceil(timeLeft);
     if(sec <= 5 && sec !== lastBeep){
       lastBeep = sec;
-      Sound.beep(sec<=3?980:760, 0.12);
+      Sound.beep(sec<=3?560:660, 0.16);
     }
     if(car.pos.z <= FINISH_Z && Math.abs(car.pos.x) < 8.6){
       endGame(true);
