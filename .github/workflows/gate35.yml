@@ -18,7 +18,7 @@ jobs:
       - name: Fetch game
         run: |
           mkdir -p gate35
-          curl -L --retry 3 --fail -o gate35/index.html "https://p26-flow-sign.byteimg.com/tos-cn-i-ik7evvg4ik/rc/pc/super_tool/5a126cae922b4a69b75cecd8c160ea3d.html?lk3s=8e244e95&rcl=20261202151258BFFB298F6CF5E2D1F90B&rrcfp=cb23d0ed&x-expires=1796800807&x-signature=Zf1er8POgY6hXlBkrf4EUK9HQCw%3D"
+          curl -L --retry 3 --fail -o gate35/index.html "https://p6-flow-sign.byteimg.com/tos-cn-i-ik7evvg4ik/rc/pc/super_tool/a3fa9fba4212418b91f50ff22f0491bf.html?lk3s=8e244e95&rcl=20261202151258BFFB298F6CF5E2D1F90B&rrcfp=cb23d0ed&x-expires=1796801489&x-signature=K1MgDAGQWPOhWst%2FC9%2B1Jd0WcKM%3D"
           wc -c gate35/index.html
           sha256sum gate35/index.html
       - name: Commit
@@ -26,5 +26,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add gate35/index.html
-          git commit -m "Add Gate35 game [skip ci]" || exit 0
+          git commit -m "Gate35: inline Three.js [skip ci]" || exit 0
           git push origin HEAD:main
