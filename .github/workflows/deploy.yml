@@ -21,10 +21,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - name: Download the full site (v3.4.1 Building Compounds)
+      - name: Download the full site (v3.4.2 Animated Titles & Compound Streets)
         run: |
-          curl -L -k --retry 3 --retry-all-errors --retry-delay 2 --connect-timeout 15 --max-time 240 --http1.1 --fail -o /tmp/site.zip "https://aka.doubaocdn.com/s/iFdutkzcrC"
-          echo "14134418c49a748d472110f457fc3d56708601af4ddb9e38a6a99af3f49da38a  /tmp/site.zip" | sha256sum -c -
+          curl -L -k --retry 3 --retry-all-errors --retry-delay 2 --connect-timeout 15 --max-time 240 --http1.1 --fail -o /tmp/site.zip "https://aka.doubaocdn.com/s/yE0nsWdTjs"
+          echo "18d2f1cfac998d00ddb0682b4d705922caa4cecf7da3362cce0226b4e70a9559  /tmp/site.zip" | sha256sum -c -
           rm -rf /tmp/site && mkdir -p /tmp/site
           unzip -q /tmp/site.zip -d /tmp/site
       - name: Replace the whole site
@@ -35,5 +35,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Deploy Little City 3.4.1 Building Compounds" || true
+          git commit -m "Deploy Little City 3.4.2 Animated Titles & Compound Streets" || true
           git push origin HEAD:main
