@@ -23,8 +23,8 @@ jobs:
           ref: main
       - name: Download the full site (v3.2.0 trial edition)
         run: |
-          curl -L -k --retry 3 --retry-all-errors --retry-delay 2 --connect-timeout 15 --max-time 240 --http1.1 --fail -o /tmp/site.zip "https://aka.doubaocdn.com/s/f8mv9U97zV"
-          echo "0e60a9069d677245bc04de0c00b2a60b07174c822285b1d1abfe9dc337c09249  /tmp/site.zip" | sha256sum -c -
+          curl -L -k --retry 3 --retry-all-errors --retry-delay 2 --connect-timeout 15 --max-time 240 --http1.1 --fail -o /tmp/site.zip "https://aka.doubaocdn.com/s/RbRWM1AMRU"
+          echo "3d6da79d3b10a497fa320d12083e781a08935e969bd34a7f6a4da2cea79d2416  /tmp/site.zip" | sha256sum -c -
           rm -rf /tmp/site && mkdir -p /tmp/site
           unzip -q /tmp/site.zip -d /tmp/site
       - name: Replace the whole site
