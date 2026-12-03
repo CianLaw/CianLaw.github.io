@@ -3,6 +3,15 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <script>
+      // The PC edition (?edition=pc, opened by pc.html): keep the wide desktop interface even if this
+      // laptop also has a touch screen, which would otherwise be read as a phone-sized pointer.
+      try {
+        if (new URLSearchParams(location.search).get('edition') === 'pc') {
+          document.documentElement.setAttribute('data-edition', 'pc');
+        }
+      } catch (e) {}
+    </script>
     <meta name="theme-color" content="#f2ede3" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Little City" />
@@ -32,12 +41,12 @@
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <link rel="manifest" href="./manifest.webmanifest" />
     <style>.lc-about{clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0;width:1px;height:1px;margin:-1px;padding:0;position:absolute;overflow:hidden}</style>
-    <script type="module" crossorigin src="./assets/app-DVM9dfUn.js"></script>
+    <script type="module" crossorigin src="./assets/app-Ce21e-tm.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
-    <link rel="modulepreload" crossorigin href="./assets/QualityManager-B1U5Xnzd.js">
+    <link rel="modulepreload" crossorigin href="./assets/QualityManager-D6sUvfCj.js">
     <link rel="modulepreload" crossorigin href="./assets/volume-BYeChR7P.js">
-    <link rel="modulepreload" crossorigin href="./assets/save-BXmbgddg.js">
-    <link rel="stylesheet" crossorigin href="./assets/app-s2YPo_Xy.css">
+    <link rel="modulepreload" crossorigin href="./assets/save-Bgftds0l.js">
+    <link rel="stylesheet" crossorigin href="./assets/app-DcuarESU.css">
   </head>
   <body>
     <canvas id="town" aria-label="Little City: your town, drawn in ink and pencil" hidden></canvas>
