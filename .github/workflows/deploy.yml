@@ -23,7 +23,7 @@ jobs:
           ref: main
       - name: Download the full site (v3.4.7 Building Identity and Shop Signs)
         run: |
-          curl -L -k --retry 3 --retry-all-errors --retry-delay 2 --connect-timeout 15 --max-time 240 --http1.1 --fail -o /tmp/site.zip "https://aka.doubaocdn.com/s/MJyqSe4yWX"
+          curl -4 -L -k --retry 5 --retry-all-errors --retry-delay 3 --connect-timeout 30 --max-time 300 --http1.1 --fail -o /tmp/site.zip "https://aka.doubaocdn.com/s/MJyqSe4yWX"
           echo "8e158717d75ed3ee8c170742d734f635c0e4e0ba3764a5c6621fc29b81fb279b  /tmp/site.zip" | sha256sum -c -
           rm -rf /tmp/site && mkdir -p /tmp/site
           unzip -q /tmp/site.zip -d /tmp/site
