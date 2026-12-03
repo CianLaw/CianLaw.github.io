@@ -21,10 +21,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - name: Download the full site (v3.4.2 Animated Titles & Compound Streets)
+      - name: Download the full site (v3.4.3 Title Progress & Stilt Village)
         run: |
-          curl -L -k --retry 3 --retry-all-errors --retry-delay 2 --connect-timeout 15 --max-time 240 --http1.1 --fail -o /tmp/site.zip "https://aka.doubaocdn.com/s/yE0nsWdTjs"
-          echo "18d2f1cfac998d00ddb0682b4d705922caa4cecf7da3362cce0226b4e70a9559  /tmp/site.zip" | sha256sum -c -
+          curl -L -k --retry 3 --retry-all-errors --retry-delay 2 --connect-timeout 15 --max-time 240 --http1.1 --fail -o /tmp/site.zip "https://aka.doubaocdn.com/s/F8cN5QxHtT"
+          echo "66a44bfbd5c795636eb5134e70e4542ccff51c8e59990c31209bdc9e1ab4cfb3  /tmp/site.zip" | sha256sum -c -
           rm -rf /tmp/site && mkdir -p /tmp/site
           unzip -q /tmp/site.zip -d /tmp/site
       - name: Replace the whole site
@@ -35,5 +35,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Deploy Little City 3.4.2 Animated Titles & Compound Streets" || true
+          git commit -m "Deploy Little City 3.4.3 Title Progress & Stilt Village" || true
           git push origin HEAD:main
