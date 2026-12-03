@@ -21,10 +21,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - name: Download the full site (v3.4.3 Title Progress & Stilt Village)
+      - name: Download the full site (v3.4.4 Bespoke Courtyard Wings)
         run: |
-          curl -L -k --retry 3 --retry-all-errors --retry-delay 2 --connect-timeout 15 --max-time 240 --http1.1 --fail -o /tmp/site.zip "https://aka.doubaocdn.com/s/F8cN5QxHtT"
-          echo "66a44bfbd5c795636eb5134e70e4542ccff51c8e59990c31209bdc9e1ab4cfb3  /tmp/site.zip" | sha256sum -c -
+          curl -L -k --retry 3 --retry-all-errors --retry-delay 2 --connect-timeout 15 --max-time 240 --http1.1 --fail -o /tmp/site.zip "https://aka.doubaocdn.com/s/MooohDQ0OY"
+          echo "5bb814e0aaca07d3ab983d558c9805d8433ae189b1dc927eddf929b8e452769d  /tmp/site.zip" | sha256sum -c -
           rm -rf /tmp/site && mkdir -p /tmp/site
           unzip -q /tmp/site.zip -d /tmp/site
       - name: Replace the whole site
@@ -35,5 +35,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Deploy Little City 3.4.3 Title Progress & Stilt Village" || true
+          git commit -m "Deploy Little City 3.4.4 Bespoke Courtyard Wings" || true
           git push origin HEAD:main
