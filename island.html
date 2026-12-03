@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#efe4d2" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>海岛夜袭 · Little City</title>
+    <meta name="description" content="Little City 的独立海岛贸易防守模式：白天接待游客、经营果园与牧场，黄昏布防，夜里挡住从四处海岸登陆的海盗，守住政府楼二十夜。" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <script type="module" crossorigin src="./assets/island-Bq71N5Bc.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
+    <link rel="stylesheet" crossorigin href="./assets/island-BQUytesM.css">
+    <link rel="stylesheet" crossorigin href="./assets/defense-Cp12mcNd.css">
+  </head>
+  <body data-island="1">
+    <div id="island-app" class="def island-app">
+      <header class="def-top island-top">
+        <button id="island-back" class="def-round def-back" type="button" aria-label="返回大厅">
+          <span aria-hidden="true">←</span>
+        </button>
+        <div class="def-brand">
+          <span class="def-seal island-seal" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><path d="M5 34 Q14 20 24 28 Q34 16 43 32 L41 39 L7 40 Z" fill="#8fb5a8" stroke="#3a2f2a" stroke-width="2"/><path d="M8 34 Q16 26 24 32 Q32 24 40 33" fill="none" stroke="#3a2f2a" stroke-width="1.2"/><rect x="20" y="14" width="8" height="12" fill="#e6d4b6" stroke="#3a2f2a" stroke-width="1.4"/><path d="M18 14 L24 8 L30 14 Z" fill="#b65e49" stroke="#3a2f2a" stroke-width="1.4"/><path d="M24 8 L24 3 L30 5 L24 7" fill="#d8b45f" stroke="#3a2f2a" stroke-width="1"/><path d="M9 40 Q14 36 19 40 M35 40 Q40 36 45 40" fill="none" stroke="#3a2f2a" stroke-width="1"/></svg>
+          </span>
+          <div>
+            <p id="island-kicker">独立贸易防守模式</p>
+            <h1 id="island-title">海岛夜袭</h1>
+          </div>
+          <span id="edition-badge" class="edition-badge" hidden></span>
+        </div>
+        <div class="def-actions">
+          <button id="island-full" class="def-round def-full" type="button" aria-label="全屏" hidden>⛶</button>
+          <button id="island-sound" class="def-round" type="button" aria-label="声音">♪</button>
+          <button id="island-speed" class="def-round def-speed" type="button" aria-label="切换速度">1×</button>
+          <button id="island-pause" class="def-round" type="button" aria-label="暂停">Ⅱ</button>
+        </div>
+      </header>
+
+      <main class="def-main">
+        <section class="battle-screen island-battle" aria-label="海岛贸易与夜袭">
+          <div class="def-status island-status">
+            <span id="status-phase" class="status-pill">第 1 天 · 白天</span>
+            <span id="status-night" class="status-pill">第 1 夜 · 未布防</span>
+            <span class="status-gate">
+              <i aria-hidden="true">♥</i>
+              <b id="status-gov">2000</b>
+              <span class="gate-track"><i id="status-gov-fill"></i></span>
+            </span>
+            <span id="status-gold" class="status-coins"><i class="coin-glyph" aria-hidden="true">◉</i> <b>600</b></span>
+          </div>
+          <div id="island-res" class="island-res" aria-label="岛上资源"></div>
+
+          <div id="island-board-wrap" class="board-wrap island-board-wrap">
+            <canvas id="island-board" aria-label="海边纸岛，中央是政府楼，四处海岸是登陆点"></canvas>
+            <div id="island-banner" class="wave-banner island-banner" hidden>
+              <b id="island-banner-title"></b>
+              <span id="island-banner-sub"></span>
+            </div>
+            <div id="island-note" class="board-note island-note"></div>
+            <div class="island-zoom" role="group" aria-label="缩放海图">
+              <button id="zoom-in" type="button" aria-label="放大">＋</button>
+              <button id="zoom-out" type="button" aria-label="缩小">－</button>
+              <button id="zoom-fit" type="button" aria-label="看全岛">全岛</button>
+            </div>
+            <div class="board-tape board-tape-a" aria-hidden="true"></div>
+            <div class="board-tape board-tape-b" aria-hidden="true"></div>
+          </div>
+
+          <footer class="def-dock island-dock">
+            <div class="dock-head island-dock-head">
+              <div>
+                <p id="dock-eyebrow" class="eyebrow">ISLAND WORKS · 只在本模式</p>
+                <h2 id="dock-title">岛务建造</h2>
+              </div>
+              <div class="dock-minis">
+                <button id="island-raze" class="mini raze-btn" type="button" aria-pressed="false">拆</button>
+                <button id="island-repair" class="mini repair-btn" type="button">修复</button>
+              </div>
+            </div>
+            <div id="island-tabs" class="island-tabs" role="tablist" aria-label="建造分类">
+              <button type="button" data-tab="shop" aria-selected="true">商业</button>
+              <button type="button" data-tab="produce">生产</button>
+              <button type="button" data-tab="defense">防御</button>
+              <button type="button" data-tab="army">征兵</button>
+            </div>
+            <div id="island-cards" class="island-cards" role="group" aria-label="建造卡"></div>
+            <div class="dock-foot island-foot">
+              <p id="island-hint" class="dock-hint island-hint">先选一张卡，再点岛上空地。</p>
+              <button id="island-action" class="primary start-wave" type="button">入夜 · 今日结算</button>
+            </div>
+          </footer>
+        </section>
+      </main>
+
+      <div id="island-overlay" class="overlay" hidden>
+        <div id="island-overlay-card" class="overlay-card island-overlay-card" role="dialog" aria-modal="true"></div>
+      </div>
+      <div id="island-toast" class="toast" role="status" aria-live="polite" hidden></div>
+    </div>
+  </body>
+</html>
