@@ -301,6 +301,42 @@ kbd{display:inline-flex;min-width:26px;height:26px;align-items:center;justify-co
 .mapSwitch button.on small{color:#0b7380}
 .mapSwitch em{font-style:normal;margin-left:auto;font-size:8px;font-weight:900;letter-spacing:.12em;color:#ff8c6e;background:rgba(255,140,110,.12);border:1px solid rgba(255,140,110,.24);border-radius:999px;padding:2px 5px}
 .mapSwitch button.on em{color:#a63c20;background:rgba(255,140,110,.2)}
+
+/* ---------- vehicle picker ---------- */
+.vehiclePick{margin-top:11px;text-align:left}
+.vehiclePickHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px;font-size:9px;font-weight:900;letter-spacing:.12em;color:#6b838c}
+.vehiclePickHead span{color:#0b7987;white-space:nowrap}
+.vehiclePickHead small{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9px;font-weight:700;letter-spacing:.02em;color:#81949b;text-align:right}
+.vehicleSwitch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.vehicleSwitch button{--vc:#13c6d8;display:flex;align-items:center;gap:6px;min-width:0;padding:7px 8px;border:1px solid rgba(13,32,40,.12);border-radius:11px;background:rgba(255,255,255,.62);font-family:inherit;color:#34525d;cursor:pointer;text-align:left;transition:background .18s,border-color .18s,transform .12s,box-shadow .18s}
+.vehicleSwitch button:hover{background:rgba(255,255,255,.9);transform:translateY(-1px)}
+.vehicleSwitch button.on{background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(239,251,252,.9));border-color:var(--vc);box-shadow:0 8px 18px rgba(12,170,190,.13),inset 0 0 0 1px rgba(255,255,255,.9)}
+.vehicleSwitch .vIcon{width:26px;height:26px;flex:none;display:grid;place-items:center;border-radius:8px;background:rgba(13,32,40,.055);color:var(--vc);transition:background .18s,color .18s}
+.vehicleSwitch .vIcon svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.vehicleSwitch button.on .vIcon{background:rgba(19,198,216,.15);color:#06727e}
+.vehicleSwitch .vName{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;font-weight:900;line-height:1.2}
+.vehicleSwitch .vMeta{display:none}
+@media (max-width:430px){
+  .vehiclePick{margin-top:8px}
+  .vehiclePickHead{margin-bottom:4px;font-size:8px}
+  .vehiclePickHead small{font-size:8px}
+  .vehicleSwitch{gap:5px}
+  .vehicleSwitch button{padding:6px;gap:5px}
+  .vehicleSwitch .vIcon{width:23px;height:23px}
+  .vehicleSwitch .vIcon svg{width:16px;height:16px}
+  .vehicleSwitch .vName{font-size:9px}
+}
+@media (max-width:899px){
+  #start .panel{max-height:calc(100vh - 18px);overflow-y:auto;overflow-x:hidden}
+}
+@media (max-height:700px){
+  .vehiclePick{margin-top:7px}
+  .vehiclePickHead{margin-bottom:3px}
+  .vehicleSwitch button{padding:5px 6px}
+  .vehicleSwitch .vIcon{width:22px;height:22px}
+  .vehicleSwitch .vIcon svg{width:15px;height:15px}
+  .vehicleSwitch .vName{font-size:9px}
+}
 @media (max-width:430px){
   .mapSwitch em{display:none}
   .mapSwitch button{padding:8px 8px;gap:6px}
@@ -417,9 +453,59 @@ body.touchMode .pcBadge{display:none}
   .topTools{gap:4px}
 }
 
+
+/* ---------- old-browser / no-WebGL fallback ---------- */
+#compat{position:fixed;left:0;top:0;width:100%;height:100%;z-index:99999;display:none;background:linear-gradient(145deg,#dfeef6 0%,#f3f8fb 55%,#cfe6ee 100%);padding:26px;overflow:auto}
+#compat .compatCard{max-width:560px;margin:9vh auto 0;background:rgba(255,255,255,.94);border:1px solid rgba(20,70,88,.14);border-radius:20px;padding:26px 26px 24px;box-shadow:0 24px 70px rgba(12,45,58,.18);color:#10313b}
+#compat .compatTag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.14em;color:#0a7f8d;background:#e1f6f8;border-radius:999px;padding:6px 10px;margin-bottom:14px}
+#compat h1{font-size:23px;line-height:1.35;margin:0 0 12px;color:#0d2832}
+#compat p{font-size:14px;line-height:1.8;color:#44606b;margin:0 0 10px}
+#compat .steps{background:#f3f8fa;border-radius:14px;padding:12px 16px;margin:14px 0 10px;font-size:13px;line-height:1.9;color:#1c4650}
+#compat b{color:#0d2832}
+#compat .small{font-size:12px;color:#6b838d;margin-top:12px}
+
 </style>
 </head>
 <body>
+
+<div id="compat" aria-live="polite">
+  <div class="compatCard">
+    <span class="compatTag">GATE 35 · BROWSER CHECK</span>
+    <h1>这个浏览器跑不了 3D 游戏</h1>
+    <p>游戏的全部代码和素材都已经打包在这个 HTML 文件里，<b>不需要联网</b>，也不是没网的问题。</p>
+    <p>你当前打开的窗口是 IE / 兼容模式，它不支持 Three.js、WebGL 和现代 JavaScript，所以只会看到一张塌掉的大厅。</p>
+    <div class="steps">
+      <b>这样打开就能玩：</b><br>
+      1. 右键这个 HTML 文件 → 打开方式 → <b>Google Chrome</b> 或 <b>Microsoft Edge</b>；<br>
+      2. 如果右键没有，先把文件拖进 Chrome / Edge 窗口；<br>
+      3. 用 360、QQ、搜狗浏览器时，点地址栏旁的闪电图标，切到<b>极速模式</b>，不要用兼容模式；<br>
+      4. Win7 装不上新版浏览器，就装 <b>Chrome 109</b> 或 <b>Edge 109</b>。
+    </div>
+    <p class="small">如果已经是 Chrome / Edge 还看到这页，请在浏览器设置里开启“使用硬件加速 / WebGL”，或换一台显卡驱动正常的电脑。</p>
+  </div>
+</div>
+<script>
+(function(){
+  function showCompat(){
+    var el=document.getElementById('compat');
+    if(el){ el.style.display='block'; }
+    try{ document.body && (document.body.className='legacy'); }catch(e){}
+  }
+  window.__gateShowCompat=showCompat;
+  function hasWebGL(){
+    try{
+      var cv=document.createElement('canvas');
+      var gl=cv.getContext('webgl')||cv.getContext('experimental-webgl');
+      return !!gl;
+    }catch(e){ return false; }
+  }
+  if(!window.WebGLRenderingContext || !hasWebGL()){ showCompat(); }
+  window.onerror=function(msg){
+    if(String(msg||'').match(/WebGL|context|THREE|shader/i)){ showCompat(); }
+  };
+})();
+</script>
+
 <canvas id="c"></canvas>
 <div id="grade"></div>
 <div id="speedfx"></div>
@@ -521,6 +607,10 @@ body.touchMode .pcBadge{display:none}
         <div class="mapSwitch" id="mapSwitch">
           <button type="button" data-map="airport" class="on"><b>01</b><span>机场赶登机<small id="mapSubAir">单人 · 35 秒</small></span></button>
           <button type="button" data-map="coast"><b>02</b><span>海岸四人赛<small id="mapSubCoast">4 人 · 先到先胜</small></span><em>NEW</em></button>
+        </div>
+        <div class="vehiclePick">
+          <div class="vehiclePickHead"><span>选载具</span><small id="vehicleSub">行李箱 · 硬壳火焰涂装</small></div>
+          <div class="vehicleSwitch" id="vehicleSwitch"></div>
         </div>
         <div class="startBtns">
           <button id="startBtn" class="btn">开始驾驶</button>
@@ -4952,6 +5042,623 @@ body.touchMode .pcBadge{display:none}
     el.textContent = gapText;
   }
 
+  // ---------------- vehicle garage ----------------
+  var VEHICLE_KEY = 'gate35_vehicle_v1';
+  var defaultKartBody = kart.body;
+  var defaultKartParts = {
+    body: kart.body,
+    tailMat: kart.tailMat,
+    reverseMat: kart.reverseMat,
+    tailGlows: kart.tailGlows,
+    reverseGlows: kart.reverseGlows,
+    flames: kart.flames
+  };
+  var VEHICLES = [
+    {
+      id:'suitcase', name:'行李箱', desc:'硬壳火焰涂装', color:'#13c6d8',
+      svg:'<svg viewBox="0 0 24 24"><rect x="4" y="6.5" width="16" height="13" rx="2"/><path d="M9 6.5V4.5h6v2M9 10v6M15 10v6"/></svg>'
+    },
+    {
+      id:'cart', name:'购物车', desc:'全金属购物篮', color:'#ff6f52',
+      svg:'<svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 10.5h10.6L20 7H6.2"/><circle cx="9" cy="19" r="1.6"/><circle cx="17" cy="19" r="1.6"/><path d="M8 9h9M9 12h8"/></svg>'
+    },
+    {
+      id:'washer', name:'洗衣机', desc:'滚筒甩干模式', color:'#3fcfe0',
+      svg:'<svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="16" rx="2"/><circle cx="12" cy="13" r="4"/><circle cx="8" cy="7.5" r="1"/><path d="M8 10h3"/></svg>'
+    },
+    {
+      id:'delivery', name:'外卖箱', desc:'还热着，别洒了', color:'#ff9f43',
+      svg:'<svg viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v9l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v9"/><path d="M8 6.2l8 4"/></svg>'
+    },
+    {
+      id:'chair', name:'办公椅', desc:'工位逃逸专用', color:'#7b8cf5',
+      svg:'<svg viewBox="0 0 24 24"><path d="M6 4h12v7H6zM7 11h10v3H7zM12 14v4M8 20l3-2M16 20l-3-2"/><path d="M8 18h8"/></svg>'
+    },
+    {
+      id:'bath', name:'浴缸', desc:'小黄鸭领航', color:'#f0c24d',
+      svg:'<svg viewBox="0 0 24 24"><path d="M3 12h18v3a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M6 12V6a3 3 0 0 1 6 0"/><circle cx="16" cy="8.5" r="2"/><path d="M18 8.5h2l-1.5 1.5"/></svg>'
+    }
+  ];
+  var vehicleById = {};
+  VEHICLES.forEach(function(v){ vehicleById[v.id] = v; });
+  var selectedVehicleId = 'suitcase';
+  var vehicleBodyCache = {};
+  var vehicleSelectionLocked = false;
+
+  function vPaint(color, metalness, roughness, extra){
+    var o = extra || {};
+    return new THREE.MeshPhysicalMaterial({
+      color: color,
+      metalness: metalness === undefined ? 0.18 : metalness,
+      roughness: roughness === undefined ? 0.4 : roughness,
+      clearcoat: o.clearcoat === undefined ? 0.35 : o.clearcoat,
+      clearcoatRoughness: o.clearcoatRoughness === undefined ? 0.2 : o.clearcoatRoughness,
+      envMap: envTex,
+      envMapIntensity: o.envMapIntensity === undefined ? 0.5 : o.envMapIntensity
+    });
+  }
+
+  function vBox(g, w, h, d, mat, x, y, z, rx, ry, rz){
+    var m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+    m.position.set(x || 0, y || 0, z || 0);
+    m.rotation.set(rx || 0, ry || 0, rz || 0);
+    m.castShadow = true; m.receiveShadow = true;
+    g.add(m); return m;
+  }
+
+  function vCyl(g, rt, rb, h, mat, x, y, z, rx, ry, rz, seg){
+    var m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg || 16), mat);
+    m.position.set(x || 0, y || 0, z || 0);
+    m.rotation.set(rx || 0, ry || 0, rz || 0);
+    m.castShadow = true; m.receiveShadow = true;
+    g.add(m); return m;
+  }
+
+  function vSphere(g, r, mat, x, y, z, sx, sy, sz){
+    var m = new THREE.Mesh(new THREE.SphereGeometry(r, 18, 12), mat);
+    m.position.set(x || 0, y || 0, z || 0);
+    m.scale.set(sx === undefined ? 1 : sx, sy === undefined ? 1 : sy, sz === undefined ? 1 : sz);
+    m.castShadow = true; g.add(m); return m;
+  }
+
+  function vBar(g, ax, ay, az, bx, by, bz, r, mat, castShadow){
+    var dx = bx - ax, dy = by - ay, dz = bz - az;
+    var len = Math.sqrt(dx*dx + dy*dy + dz*dz);
+    if(len < 0.001) return null;
+    var m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, 10), mat);
+    m.position.set((ax+bx)/2, (ay+by)/2, (az+bz)/2);
+    m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0), new THREE.Vector3(dx/len,dy/len,dz/len));
+    m.castShadow = !!castShadow;
+    g.add(m); return m;
+  }
+
+  function vRoundedBody(g, w, h, d, r, mat, y, z){
+    var geo = new THREE.ExtrudeGeometry(roundedShape(w,h,r), {
+      depth:d, bevelEnabled:true, bevelSize:0.045, bevelThickness:0.045, bevelSegments:3, curveSegments:12
+    });
+    geo.translate(0,0,-d/2);
+    var m = new THREE.Mesh(geo, mat);
+    m.position.set(0, y || 0, z || 0);
+    m.castShadow = true; m.receiveShadow = true;
+    g.add(m); return m;
+  }
+
+  function vText(g, text, sub, x, y, z, w, h, opt){
+    opt = opt || {};
+    var tex = makeTex(768, 192, function(ctx, cw, ch){
+      ctx.clearRect(0,0,cw,ch);
+      // every vehicle carries a real printed plate, so the label survives bright terminal light
+      ctx.fillStyle = opt.bg || 'rgba(7,24,32,.90)';
+      var r = 20;
+      if(ctx.roundRect){
+        ctx.beginPath(); ctx.roundRect(7,7,cw-14,ch-14,r); ctx.fill();
+      }else{
+        ctx.fillRect(7,7,cw-14,ch-14);
+      }
+      if(opt.accent){
+        ctx.strokeStyle = opt.accent; ctx.lineWidth = 5;
+        if(ctx.roundRect){
+          ctx.beginPath(); ctx.roundRect(14,14,cw-28,ch-28,13); ctx.stroke();
+        }
+      }
+      ctx.textAlign = opt.align || 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = opt.color || '#ffffff';
+      ctx.font = '900 ' + (opt.fontSize || 70) + 'px "Arial","PingFang SC","Microsoft YaHei",sans-serif';
+      ctx.fillText(text, opt.align === 'left' ? 28 : cw/2, sub ? ch*0.40 : ch*0.51);
+      if(sub){
+        ctx.fillStyle = opt.subColor || 'rgba(255,255,255,.82)';
+        ctx.font = '700 ' + (opt.subSize || 26) + 'px "Arial","PingFang SC","Microsoft YaHei",sans-serif';
+        ctx.fillText(sub, opt.align === 'left' ? 30 : cw/2, ch*0.72);
+      }
+    });
+    var mat = new THREE.MeshBasicMaterial({
+      map:tex, transparent:true, depthWrite:false, side:THREE.DoubleSide,
+      polygonOffset:true, polygonOffsetFactor:-2
+    });
+    var m = new THREE.Mesh(new THREE.PlaneGeometry(w,h), mat);
+    m.position.set(x || 0, y || 0, z || 0);
+    m.rotation.y = opt.ry || 0;
+    g.add(m); return m;
+  }
+
+  function addKartRig(g, o){
+    o = o || {};
+    var rearZ = o.rearZ === undefined ? -0.52 : o.rearZ;
+    var tailY = o.tailY === undefined ? 0.92 : o.tailY;
+    var width = o.width === undefined ? 1.12 : o.width;
+    var tailMat = new THREE.MeshStandardMaterial({color:0x3a0503, emissive:0xff1a08, emissiveIntensity:1.35, roughness:0.28, metalness:0.2});
+    var reverseMat = new THREE.MeshStandardMaterial({color:0xeef7ff, emissive:0xcfeaff, emissiveIntensity:0.2, roughness:0.35});
+    var chrome = M.chrome;
+    var trim = new THREE.MeshStandardMaterial({color:0x6f8794, roughness:0.34, metalness:0.55, envMap:envTex, envMapIntensity:0.9});
+
+    // low chassis rail + rear crash bar, keeps every odd vehicle grounded
+    vBox(g, width, 0.09, 0.10, M.darkMetal, 0, 0.50, rearZ - 0.02);
+    vBox(g, width + 0.20, 0.07, 0.12, chrome, 0, 0.56, rearZ - 0.10);
+    [-0.46,0.46].forEach(function(x){
+      vBox(g, 0.075, 0.16, 0.045, tailMat, x*width/1.12, tailY, rearZ - 0.08);
+      vBox(g, 0.065, 0.050, 0.040, reverseMat, x*width/1.12, tailY - 0.34, rearZ - 0.08);
+    });
+    var plate = vText(g, 'A3 · 35', '', 0, 0.63, rearZ - 0.11, 0.32, 0.115, {
+      color:'#0b2c3a', bg:'#f5f8f9', fontSize:56, subSize:18
+    });
+    plate.rotation.y = PI;
+
+    var tailGlows = [];
+    [-0.46,0.46].forEach(function(x){
+      var sp = new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex, color:0xff2c12, transparent:true, opacity:0.72, blending:THREE.AdditiveBlending, depthWrite:false}));
+      sp.position.set(x*width/1.12, tailY, rearZ - 0.16);
+      sp.scale.set(0.30,0.30,1); g.add(sp); tailGlows.push(sp);
+    });
+    var reverseGlows = [];
+    [-0.46,0.46].forEach(function(x){
+      var sp = new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex, color:0xdff4ff, transparent:true, opacity:0.08, blending:THREE.AdditiveBlending, depthWrite:false}));
+      sp.position.set(x*width/1.12, tailY - 0.34, rearZ - 0.16);
+      sp.scale.set(0.20,0.20,1); g.add(sp); reverseGlows.push(sp);
+    });
+
+    // headlights at local +Z, the actual nose of the kart
+    var headMat = new THREE.MeshStandardMaterial({color:0xfff5df, emissive:0xffe9bd, emissiveIntensity:1.7, roughness:0.22});
+    [-0.36,0.36].forEach(function(x){
+      vCyl(g, 0.085, 0.085, 0.035, headMat, x, 0.78, (o.frontZ || 0.48) + 0.03, PI/2, 0, 0, 16);
+    });
+
+    // exhaust tips and nitro flames
+    var flames = [];
+    [-0.42,0.42].forEach(function(x){
+      vCyl(g, 0.055, 0.065, 0.50, chrome, x, 0.49, rearZ - 0.23, -PI/2, 0, 0, 14);
+      var fl = new THREE.Mesh(new THREE.ConeGeometry(0.10, 0.62, 14), new THREE.MeshBasicMaterial({
+        color:0x7de9ff, transparent:true, opacity:0.9, depthWrite:false, blending:THREE.AdditiveBlending
+      }));
+      fl.rotation.x = -PI/2;
+      fl.position.set(x, 0.49, rearZ - 0.55);
+      fl.visible = false; g.add(fl); flames.push(fl);
+    });
+
+    kart.tailMat = tailMat;
+    kart.reverseMat = reverseMat;
+    kart.tailGlows = tailGlows;
+    kart.reverseGlows = reverseGlows;
+    kart.flames = flames;
+    return {tailMat:tailMat, reverseMat:reverseMat, tailGlows:tailGlows, reverseGlows:reverseGlows, flames:flames};
+  }
+
+  function buildCartBody(){
+    var g = new THREE.Group();
+    var chrome = M.chrome;
+    var coral = vPaint(0xff6048, 0.15, 0.36, {clearcoat:0.6, clearcoatRoughness:0.18});
+    var liner = new THREE.MeshPhysicalMaterial({
+      color:0x5acbd0, transparent:true, opacity:0.22, roughness:0.24, metalness:0.0,
+      side:THREE.DoubleSide, depthWrite:false
+    });
+    var paper = new THREE.MeshStandardMaterial({color:0xc99a62, roughness:0.78, metalness:0.02});
+    var leaf = new THREE.MeshStandardMaterial({color:0x3b9b59, roughness:0.55});
+    var bread = new THREE.MeshStandardMaterial({color:0xd6a35c, roughness:0.72});
+
+    // rolling shopping cart chassis
+    vBox(g, 1.18, 0.11, 0.94, M.darkMetal, 0, 0.35, 0.01);
+    vBox(g, 0.99, 0.72, 0.69, liner, 0, 1.08, 0.02, 0,0,0);
+    vBox(g, 0.98, 0.05, 0.68, chrome, 0, 0.68, 0.02);
+
+    // tapered wire basket: four sides + rungs
+    var bx0 = 0.46, bx1 = 0.58, bz0 = 0.36, bz1 = 0.47, by0 = 0.66, by1 = 1.58;
+    [[-bx0,-bz0,-bx1,-bz1],[bx0,-bz0,bx1,-bz1],[-bx0,bz0,-bx1,bz1],[bx0,bz0,bx1,bz1]].forEach(function(c){
+      vBar(g, c[0], by0, c[1], c[2], by1, c[3], 0.025, chrome, false);
+    });
+    // top and bottom rims
+    var rimY = [by0, by1];
+    rimY.forEach(function(y, idx){
+      var hx = idx ? bx1 : bx0, hz = idx ? bz1 : bz0;
+      vBar(g, -hx, y, -hz, hx, y, -hz, 0.027, chrome, false);
+      vBar(g, -hx, y, hz, hx, y, hz, 0.027, chrome, false);
+      vBar(g, -hx, y, -hz, -hx, y, hz, 0.027, chrome, false);
+      vBar(g, hx, y, -hz, hx, y, hz, 0.027, chrome, false);
+    });
+    // horizontal rails around the basket
+    [0.88, 1.12, 1.36].forEach(function(y){
+      var u = (y-by0)/(by1-by0), hx = bx0 + (bx1-bx0)*u, hz = bz0 + (bz1-bz0)*u;
+      vBar(g, -hx, y, -hz, hx, y, -hz, 0.020, chrome, false);
+      vBar(g, -hx, y, hz, hx, y, hz, 0.020, chrome, false);
+      vBar(g, -hx, y, -hz, -hx, y, hz, 0.020, chrome, false);
+      vBar(g, hx, y, -hz, hx, y, hz, 0.020, chrome, false);
+    });
+    // vertical ribs on all four sides
+    [-0.44,-0.22,0,0.22,0.44].forEach(function(x){
+      [1,-1].forEach(function(sign){
+        vBar(g, x*0.86, by0, sign*bz0, x, by1, sign*bz1, 0.018, chrome, false);
+      });
+    });
+    [-0.28,0,0.28].forEach(function(z){
+      [1,-1].forEach(function(sign){
+        vBar(g, sign*bx0, by0, z*0.85, sign*bx1, by1, z, 0.018, chrome, false);
+      });
+    });
+
+    // coral push handle
+    [-0.55,0.55].forEach(function(x){
+      vBar(g, x, 1.55, -0.43, x*1.04, 1.98, -0.68, 0.033, coral, true);
+    });
+    vBar(g, -0.57, 1.98, -0.68, 0.57, 1.98, -0.68, 0.040, coral, true);
+    vBox(g, 0.30, 0.09, 0.11, new THREE.MeshStandardMaterial({color:0x20282c, roughness:0.6}), 0, 1.98, -0.68);
+
+    // groceries: paper bag, greens and a baguette
+    var bag = vBox(g, 0.36, 0.44, 0.28, paper, -0.18, 0.92, 0.13);
+    bag.rotation.y = 0.16;
+    var lettuce = vSphere(g, 0.13, leaf, 0.20, 1.10, 0.10, 1.15, 0.95, 1.1);
+    var baguette = vBox(g, 0.09, 0.09, 0.42, bread, 0.30, 1.02, 0.24);
+    vSphere(g, 0.085, new THREE.MeshStandardMaterial({color:0xd75036, roughness:0.55}), -0.04, 1.13, 0.10);
+    vBox(g, 0.26, 0.18, 0.28, new THREE.MeshStandardMaterial({color:0x2e7c5a, roughness:0.7}), 0.30, 0.82, -0.12);
+    baguette.rotation.x = 0.26;
+    vBox(g, 0.43, 0.03, 0.32, new THREE.MeshStandardMaterial({color:0x8a613e, roughness:0.7}), -0.18, 1.14, 0.13, 0.12, 0, 0);
+
+    // store badge on the rear frame
+    vText(g, 'MARKET', '24H · FRESH', 0, 1.18, -0.575, 0.70, 0.22, {
+      color:'#effffe', bg:'rgba(8,35,42,.78)', fontSize:42, subSize:22
+    }).rotation.y = PI;
+
+    addKartRig(g, {rearZ:-0.55, tailY:0.58, width:1.16, frontZ:0.45});
+    return g;
+  }
+
+  function buildWasherBody(){
+    var g = new THREE.Group();
+    var white = new THREE.MeshPhysicalMaterial({
+      color:0xf2f7f7, metalness:0.08, roughness:0.30, clearcoat:0.72, clearcoatRoughness:0.16,
+      envMap:envTex, envMapIntensity:0.8
+    });
+    var mint = vPaint(0x3fcfe0, 0.45, 0.28, {clearcoat:0.65, envMapIntensity:0.9});
+    var dark = new THREE.MeshStandardMaterial({color:0x1f3038, roughness:0.38, metalness:0.42, envMap:envTex});
+    var glass = new THREE.MeshPhysicalMaterial({
+      color:0x0e3541, metalness:0.25, roughness:0.08, transparent:true, opacity:0.56,
+      side:THREE.DoubleSide, envMap:envTex, envMapIntensity:1.0, depthWrite:false
+    });
+    var water = new THREE.MeshPhysicalMaterial({color:0x50dce6, transparent:true, opacity:0.34, roughness:0.2, depthWrite:false});
+    var w = 1.18, h = 1.48, d = 0.94;
+    vRoundedBody(g, w, h, d, 0.16, white, 1.05, 0);
+
+    // rear-facing porthole (the chase camera sees the drum)
+    var doorZ = -d/2 - 0.045;
+    var ring = new THREE.Mesh(new THREE.TorusGeometry(0.395,0.055,10,40), M.chrome);
+    ring.position.set(0,1.02,doorZ); ring.rotation.y = PI; ring.castShadow = true; g.add(ring);
+    var rim2 = new THREE.Mesh(new THREE.TorusGeometry(0.338,0.030,8,38), mint);
+    rim2.position.set(0,1.02,doorZ-0.02); rim2.rotation.y = PI; g.add(rim2);
+    var glassDisc = new THREE.Mesh(new THREE.CircleGeometry(0.325,36), glass);
+    glassDisc.position.set(0,1.02,doorZ-0.035); glassDisc.rotation.y = PI; g.add(glassDisc);
+    var gasket = new THREE.Mesh(new THREE.TorusGeometry(0.352,0.022,8,36), new THREE.MeshStandardMaterial({color:0x16242a, roughness:0.6, metalness:0.25}));
+    gasket.position.set(0,1.02,doorZ-0.04); gasket.rotation.y = PI; g.add(gasket);
+    vBox(g, 1.14, 0.16, 0.975, new THREE.MeshStandardMaterial({color:0x17434c, roughness:0.42, metalness:0.35, envMap:envTex}), 0, 0.325, 0);
+    var drum = vCyl(g, 0.285, 0.285, 0.16, dark, 0, 1.02, -0.45, PI/2,0,0,28);
+    var drumWater = vCyl(g, 0.245, 0.245, 0.035, water, 0, 0.92, -0.37, PI/2,0,0,28);
+    // a sock floating inside the drum
+    var sock = vRoundedBody(g, 0.22, 0.20, 0.04, 0.05, new THREE.MeshStandardMaterial({color:0xf6fbff, roughness:0.6}), 0.92, 0);
+    sock.position.set(0.04,0.92,-0.33); sock.rotation.z = -0.2;
+
+    // top control panel at the rear
+    vBox(g, 1.02, 0.20, 0.06, dark, 0, 1.67, doorZ-0.015);
+    [-0.30,0.30].forEach(function(x){
+      vCyl(g, 0.065, 0.075, 0.055, M.chrome, x, 1.68, doorZ-0.04, PI/2,0,0,20);
+      vBox(g, 0.045, 0.095, 0.010, mint, x, 1.68, doorZ-0.078);
+    });
+    vText(g, '08:35', 'SPIN · 1200', 0, 1.68, doorZ-0.085, 0.42, 0.115, {
+      color:'#8ffaff', fontSize:42, subSize:20
+    }).rotation.y = PI;
+
+    // top lid, side vent and a pair of bubbles
+    vRoundedBody(g, 1.06, 0.10, 0.86, 0.12, vPaint(0xffffff, 0.12, 0.30), 1.80, 0);
+    [0.10,0.24,0.38].forEach(function(y, i){
+      vBox(g, 0.02, 0.035, 0.52, M.darkMetal, 0.602, y, 0.06);
+    });
+    [[0.42,1.45,-0.13,0.10],[0.57,1.25,-0.22,0.07],[-0.47,1.50,-0.16,0.09]].forEach(function(b){
+      vSphere(g, b[3], new THREE.MeshPhysicalMaterial({color:0xffffff, transparent:true, opacity:0.34, roughness:0.2, metalness:0.2}), b[0], b[1], b[2]);
+    });
+
+    // soap bottle on the lid + a laundry basket, because this machine is off duty
+    vCyl(g, 0.075, 0.085, 0.22, mint, 0.43, 1.94, 0.20, 0,0,0,18);
+    vCyl(g, 0.10, 0.10, 0.035, M.chrome, 0.43, 2.07, 0.20, 0,0,0,18);
+    var wicker = new THREE.MeshStandardMaterial({color:0xc8a67b, roughness:0.78, metalness:0.03});
+    var wickerDark = new THREE.MeshStandardMaterial({color:0x8d6945, roughness:0.72, metalness:0.04});
+    vCyl(g, 0.34, 0.27, 0.26, wicker, -0.25, 2.00, 0.02, 0,0,0,24);
+    vCyl(g, 0.35, 0.35, 0.035, wickerDark, -0.25, 2.135, 0.02, 0,0,0,24);
+    for(var wk=0; wk<10; wk++){
+      var wa = wk/10*TAU;
+      vBar(g, -0.25 + Math.sin(wa)*0.285, 1.88, 0.02 + Math.cos(wa)*0.285, -0.25 + Math.sin(wa)*0.345, 2.12, 0.02 + Math.cos(wa)*0.345, 0.012, wickerDark, false);
+    }
+    var clothA = vBox(g, 0.20, 0.10, 0.24, new THREE.MeshStandardMaterial({color:0xef6c55, roughness:0.72}), -0.18, 2.18, 0.02, 0.10,0.20,0.30);
+    var clothB = vBox(g, 0.17, 0.09, 0.20, new THREE.MeshStandardMaterial({color:0xe9f4f2, roughness:0.7}), -0.35, 2.19, 0.09, -0.15,0.10,-0.25);
+    var clothC = vBox(g, 0.16, 0.08, 0.19, new THREE.MeshStandardMaterial({color:0x43c8d2, roughness:0.8}), -0.14, 2.21, -0.10, 0.15,-0.12,0.12);
+
+    vText(g, 'WASH 35', 'HEAVY DUTY', 0, 1.45, doorZ-0.115, 0.66, 0.19, {
+      color:'#e8ffff', subColor:'#9ff6f2', fontSize:58, subSize:22, accent:'#53d6d7'
+    }).rotation.y = PI;
+    addKartRig(g, {rearZ:-0.48, tailY:0.55, width:1.18, frontZ:0.50});
+    return g;
+  }
+
+  function buildDeliveryBody(){
+    var g = new THREE.Group();
+    var red = vPaint(0xc33825, 0.12, 0.36, {clearcoat:0.62, envMapIntensity:0.8});
+    var cream = vPaint(0xf2d8a8, 0.06, 0.48, {clearcoat:0.25});
+    var yellow = new THREE.MeshStandardMaterial({color:0xffc342, emissive:0x613b00, emissiveIntensity:0.22, roughness:0.35, metalness:0.22});
+    var strap = new THREE.MeshStandardMaterial({color:0x18242a, roughness:0.72, metalness:0.08});
+    var w = 1.14, h = 1.18, d = 0.92;
+    vRoundedBody(g, w, h, d, 0.12, red, 1.00, 0);
+    vRoundedBody(g, w + 0.045, 0.18, d + 0.04, 0.10, cream, 1.66, 0);
+
+    // reflective safety bands
+    [-1,1].forEach(function(sign){
+      vBox(g, w - 0.10, 0.065, 0.022, yellow, 0, 0.55, sign*(d/2+0.014));
+      vBox(g, w - 0.10, 0.035, 0.022, yellow, 0, 0.68, sign*(d/2+0.014));
+    });
+    vBox(g, 0.022, 0.65, 0.07, yellow, -(w/2+0.014), 0.94, -0.20);
+    vBox(g, 0.022, 0.65, 0.07, yellow, w/2+0.014, 0.94, -0.20);
+
+    // rear branding + a tiny pizza badge
+    vText(g, '外卖', 'KEEP HOT · A3 35', 0, 1.21, -d/2-0.105, 0.76, 0.38, {
+      color:'#fff8e6', subColor:'#ffd86b', fontSize:92, subSize:26,
+      bg:'rgba(56,14,10,.88)', accent:'#ffb43a'
+    }).rotation.y = PI;
+    var pizza = new THREE.Mesh(new THREE.CircleGeometry(0.17, 24), new THREE.MeshStandardMaterial({color:0xffc45e, roughness:0.55}));
+    pizza.position.set(0.27, 0.75, -d/2-0.034); pizza.rotation.y = PI; g.add(pizza);
+    vSphere(g, 0.026, new THREE.MeshStandardMaterial({color:0xb83b24}), 0.20,0.80,-d/2-0.048);
+    vSphere(g, 0.024, new THREE.MeshStandardMaterial({color:0xb83b24}), 0.30,0.70,-d/2-0.048);
+    vSphere(g, 0.021, new THREE.MeshStandardMaterial({color:0xb83b24}), 0.33,0.82,-d/2-0.048);
+
+    // shoulder straps on the rear
+    [-0.31,0.31].forEach(function(x){
+      vBox(g, 0.08, 0.82, 0.025, strap, x, 1.23, -d/2-0.042);
+      vBox(g, 0.10, 0.06, 0.036, M.chrome, x, 0.90, -d/2-0.058);
+    });
+
+    // side carry handles
+    [-1,1].forEach(function(sign){
+      vBar(g, sign*(w/2+0.02), 1.22, -0.20, sign*(w/2+0.02), 1.40, 0.20, 0.035, M.chrome, true);
+    });
+    vCyl(g, 0.055, 0.055, 0.09, M.chrome, 0, 1.78, 0.26, 0,0,0,14);
+    vCyl(g, 0.035, 0.045, 0.18, M.darkMetal, 0, 1.86, 0.26, 0,0,0,12);
+    addKartRig(g, {rearZ:-0.47, tailY:0.62, width:1.14, frontZ:0.48});
+    return g;
+  }
+
+  function buildChairBody(){
+    var g = new THREE.Group();
+    var leather = new THREE.MeshPhysicalMaterial({
+      color:0x273b46, metalness:0.18, roughness:0.34, clearcoat:0.38, clearcoatRoughness:0.22,
+      envMap:envTex, envMapIntensity:0.65
+    });
+    var teal = vPaint(0x1fc4ce, 0.35, 0.30, {clearcoat:0.5});
+    var chrome = M.chrome;
+    var dark = new THREE.MeshStandardMaterial({color:0x151f24, roughness:0.45, metalness:0.55, envMap:envTex});
+
+    // five-star base, gas lift, seat and backrest
+    for(var i=0;i<5;i++){
+      var a = i / 5 * TAU;
+      vBar(g, 0, 0.38, 0, Math.sin(a)*0.58, 0.34, Math.cos(a)*0.54, 0.028, chrome, true);
+    }
+    vCyl(g, 0.12, 0.12, 0.10, chrome, 0, 0.41, 0, 0,0,0,18);
+    vCyl(g, 0.075, 0.095, 0.44, chrome, 0, 0.62, 0, 0,0,0,16);
+    vBox(g, 1.04, 0.10, 0.84, dark, 0, 0.84, 0.01);
+    var seat = vBox(g, 1.10, 0.16, 0.90, leather, 0, 0.94, 0.02);
+    seat.rotation.x = -0.04;
+    vBox(g, 0.94, 0.024, 0.06, teal, 0, 1.035, 0.04);
+
+    var back = vBox(g, 1.02, 0.94, 0.18, leather, 0, 1.52, -0.34, -0.11,0,0);
+    var backTrim = vBox(g, 0.98, 0.07, 0.20, teal, 0, 1.10, -0.34, -0.11,0,0);
+    vBox(g, 0.62, 0.28, 0.16, leather, 0, 2.12, -0.45, -0.08,0,0);
+    vBox(g, 0.50, 0.035, 0.17, teal, 0, 1.99, -0.44, -0.08,0,0);
+
+    // chrome spine and armrests
+    vBar(g, 0, 0.90, -0.24, 0, 1.18, -0.30, 0.034, chrome, true);
+    [-0.64,0.64].forEach(function(x){
+      vBar(g, x, 0.94, 0.02, x, 1.14, 0.01, 0.028, chrome, true);
+      vBox(g, 0.24, 0.075, 0.44, leather, x, 1.17, 0.02);
+      vBar(g, x, 1.20, -0.14, x*1.04, 1.20, 0.12, 0.022, chrome, true);
+    });
+
+    // side bolsters give the chair a proper bucket-seat silhouette
+    vBox(g, 0.075, 0.54, 0.17, teal, -0.535, 1.57, -0.34, -0.11,0,0);
+    vBox(g, 0.075, 0.54, 0.17, teal, 0.535, 1.57, -0.34, -0.11,0,0);
+    vBox(g, 0.075, 0.16, 0.78, teal, -0.535, 0.96, 0.03);
+    vBox(g, 0.075, 0.16, 0.78, teal, 0.535, 0.96, 0.03);
+
+    // a coffee cup holder for the long commute
+    var cupMat = new THREE.MeshStandardMaterial({color:0xf1e8da, roughness:0.5});
+    vCyl(g, 0.075, 0.065, 0.16, cupMat, 0.68, 1.27, 0.18, 0,0,0,18);
+    vCyl(g, 0.085, 0.085, 0.02, teal, 0.68, 1.36, 0.18, 0,0,0,18);
+    vText(g, '远程办公', 'ESCAPE POD · 35', 0, 1.59, -0.505, 0.64, 0.22, {
+      color:'#eaffff', subColor:'#8beff1', fontSize:58, subSize:21,
+      bg:'rgba(7,27,36,.90)', accent:'#3de0e2'
+    }).rotation.y = PI;
+
+    addKartRig(g, {rearZ:-0.52, tailY:0.54, width:1.10, frontZ:0.48});
+    return g;
+  }
+
+  function buildBathBody(){
+    var g = new THREE.Group();
+    var porcelain = new THREE.MeshPhysicalMaterial({
+      color:0xf7fbfb, metalness:0.05, roughness:0.24, clearcoat:0.75, clearcoatRoughness:0.16,
+      envMap:envTex, envMapIntensity:0.8
+    });
+    var porcelainIn = new THREE.MeshPhysicalMaterial({
+      color:0xeaf8f7, metalness:0.04, roughness:0.30, clearcoat:0.4,
+      side:THREE.DoubleSide, envMap:envTex, envMapIntensity:0.5
+    });
+    var water = new THREE.MeshPhysicalMaterial({color:0x35d0d8, transparent:true, opacity:0.72, roughness:0.12, metalness:0.15, depthWrite:false});
+    var yellow = vPaint(0xffd24b, 0.08, 0.38, {clearcoat:0.45});
+    var orange = new THREE.MeshStandardMaterial({color:0xf28b33, roughness:0.55});
+    var eye = new THREE.MeshStandardMaterial({color:0x101a1d, roughness:0.3});
+
+    // oval tub shell, open at the top
+    var outer = new THREE.Mesh(new THREE.CylinderGeometry(0.66,0.55,0.9,40,1,true), porcelain);
+    outer.scale.z = 0.77; outer.position.y = 0.76; outer.castShadow = true; outer.receiveShadow = true; g.add(outer);
+    var inner = new THREE.Mesh(new THREE.CylinderGeometry(0.585,0.48,0.82,40,1,true), porcelainIn);
+    inner.scale.z = 0.73; inner.position.y = 0.79; inner.receiveShadow = true; g.add(inner);
+    vCyl(g, 0.56, 0.56, 0.08, porcelain, 0, 0.31, 0, 0,0,0,40).scale.z = 0.77;
+    var waterDisc = vCyl(g, 0.525, 0.525, 0.045, water, 0, 1.095, 0, 0,0,0,40);
+    var waterTop = new THREE.Mesh(new THREE.CircleGeometry(0.505,40), new THREE.MeshBasicMaterial({color:0x62e4e8, transparent:true, opacity:0.72, depthWrite:false}));
+    waterTop.rotation.x = -PI/2; waterTop.position.y = 1.122; g.add(waterTop);
+    var rimStripe = new THREE.Mesh(new THREE.TorusGeometry(0.593,0.016,8,40), new THREE.MeshStandardMaterial({color:0x1fb1bd, roughness:0.35, metalness:0.25, envMap:envTex}));
+    rimStripe.rotation.x = PI/2; rimStripe.position.y = 1.165; g.add(rimStripe);
+    waterDisc.scale.z = 0.72;
+    var rim = new THREE.Mesh(new THREE.TorusGeometry(0.61,0.072,10,44), porcelain);
+    rim.rotation.x = PI/2; rim.position.y = 1.16; rim.scale.z = 0.77; rim.castShadow = true; g.add(rim);
+
+    // chrome faucet at the nose
+    vBar(g, 0, 1.24, 0.43, 0, 1.48, 0.50, 0.042, M.chrome, true);
+    g.add((function(){
+      var t = new THREE.Mesh(new THREE.TorusGeometry(0.15,0.038,8,18,PI/2), M.chrome);
+      t.position.set(0,1.44,0.48); t.rotation.x = PI/2; t.rotation.z = PI/2; t.castShadow = true; return t;
+    })());
+    vBar(g, -0.18, 1.23, 0.40, 0.18, 1.23, 0.40, 0.022, M.chrome, true);
+    vCyl(g, 0.045,0.045,0.06, M.chrome, -0.16,1.28,0.42, 0,0,0,12);
+    vCyl(g, 0.045,0.045,0.06, M.chrome, 0.16,1.28,0.42, 0,0,0,12);
+
+    // a chrome shower riser, so the bath reads as a ridiculous little kart
+    vBar(g, 0.49, 1.12, 0.36, 0.49, 2.02, 0.32, 0.033, M.chrome, true);
+    vBar(g, 0.49, 2.02, 0.32, 0.16, 2.02, 0.25, 0.032, M.chrome, true);
+    vCyl(g, 0.135, 0.115, 0.055, M.chrome, 0.10, 2.00, 0.22, PI/2, 0, 0, 20);
+    [-0.05,0,0.05].forEach(function(x){
+      vCyl(g, 0.012, 0.012, 0.18, new THREE.MeshBasicMaterial({color:0x9feff2, transparent:true, opacity:0.55, depthWrite:false}), 0.10 + x, 1.91, 0.22, 0,0,0,8);
+    });
+
+    // rubber duck, the real pilot
+    var duck = new THREE.Group();
+    var db = new THREE.Mesh(new THREE.SphereGeometry(0.17,20,14), yellow);
+    db.scale.set(1.08,0.88,1.28); db.position.y = 1.16; db.position.z = 0.08; db.castShadow = true; duck.add(db);
+    var head = new THREE.Mesh(new THREE.SphereGeometry(0.11,18,14), yellow);
+    head.position.set(0,1.31,0.15); head.castShadow = true; duck.add(head);
+    var beak = new THREE.Mesh(new THREE.ConeGeometry(0.045,0.12,12), orange);
+    beak.rotation.x = PI/2; beak.position.set(0,1.30,0.27); duck.add(beak);
+    [-0.040,0.040].forEach(function(x){
+      var e = new THREE.Mesh(new THREE.SphereGeometry(0.012,10,8), eye);
+      e.position.set(x,1.34,0.23); duck.add(e);
+    });
+    var wing = new THREE.Mesh(new THREE.SphereGeometry(0.065,12,10), yellow);
+    wing.scale.set(1.2,0.55,0.75); wing.position.set(0.13,1.16,0.07); duck.add(wing);
+    g.add(duck);
+
+    // foam islands
+    var foamMat = new THREE.MeshPhysicalMaterial({color:0xffffff, transparent:true, opacity:0.42, roughness:0.2, metalness:0.08});
+    [[0.34,1.11,0.18,0.075],[0.43,1.09,0.04,0.060],[0.24,1.12,-0.12,0.065],[-0.28,1.11,0.12,0.055],[-0.35,1.10,-0.08,0.075]].forEach(function(p){
+      vSphere(g, p[3], foamMat, p[0], p[1], p[2]);
+    });
+
+    // a folded towel over the rim + spa badge
+    vBox(g, 0.30, 0.035, 0.42, new THREE.MeshStandardMaterial({color:0x8fe2df, roughness:0.7}), -0.53, 1.205, 0.08, 0,0,0.25);
+    vBox(g, 0.22, 0.025, 0.05, new THREE.MeshStandardMaterial({color:0xffffff, roughness:0.7}), -0.53, 1.225, 0.04, 0,0,0.25);
+    vText(g, 'SPA · 35', 'BUBBLE CLASS', 0.20, 0.94, -0.625, 0.60, 0.19, {
+      color:'#eaffff', subColor:'#9ff6f2', fontSize:56, subSize:21,
+      bg:'rgba(8,45,52,.92)', accent:'#35d6dc'
+    }).rotation.y = PI;
+    addKartRig(g, {rearZ:-0.54, tailY:0.55, width:1.10, frontZ:0.50});
+    return g;
+  }
+
+  function buildVehicleBody(id){
+    if(vehicleBodyCache[id]) return vehicleBodyCache[id];
+    var g;
+    if(id === 'cart') g = buildCartBody();
+    else if(id === 'washer') g = buildWasherBody();
+    else if(id === 'delivery') g = buildDeliveryBody();
+    else if(id === 'chair') g = buildChairBody();
+    else if(id === 'bath') g = buildBathBody();
+    else g = null;
+    if(g) vehicleBodyCache[id] = g;
+    return g;
+  }
+
+  function vehicleDisplayName(){
+    var v = vehicleById[selectedVehicleId];
+    return v ? v.name : '行李箱';
+  }
+
+  function renderVehicleSwitch(){
+    var box = document.getElementById('vehicleSwitch');
+    if(!box) return;
+    var html = '';
+    VEHICLES.forEach(function(v){
+      html += '<button type="button" data-vehicle="' + v.id + '" class="' + (v.id === selectedVehicleId ? 'on' : '') + '" style="--vc:' + v.color + '" title="' + v.name + ' · ' + v.desc + '">';
+      html += '<span class="vIcon">' + v.svg + '</span><span class="vName">' + v.name + '</span></button>';
+    });
+    box.innerHTML = html;
+  }
+
+  function syncVehicleCopy(){
+    var v = vehicleById[selectedVehicleId] || VEHICLES[0];
+    var sub = document.getElementById('vehicleSub');
+    if(sub) sub.textContent = v.name + ' · ' + v.desc;
+    var small = document.querySelector('#lobbyTitle small');
+    if(small && currentMap === 'airport'){
+      small.textContent = '把' + v.name + '开到 A3 登机口';
+    }
+  }
+
+  function applyVehicle(id, silent){
+    var v = vehicleById[id] ? id : 'suitcase';
+    if(!silent && vehicleSelectionLocked) return false;
+    selectedVehicleId = v;
+    var currentBody = kart.body;
+    if(currentBody && currentBody.parent === kart.root) kart.root.remove(currentBody);
+    kart.body = (v === 'suitcase') ? defaultKartParts.body : buildVehicleBody(v);
+    kart.body.position.set(0,0,0);
+    kart.body.rotation.set(0,0,0);
+    kart.root.add(kart.body);
+    if(v === 'suitcase'){
+      kart.tailMat = defaultKartParts.tailMat;
+      kart.reverseMat = defaultKartParts.reverseMat;
+      kart.tailGlows = defaultKartParts.tailGlows;
+      kart.reverseGlows = defaultKartParts.reverseGlows;
+      kart.flames = defaultKartParts.flames;
+    }
+    // every vehicle clones its own ghost silhouette; drop the old cached clone
+    if(ghostKart && ghostKart.root){
+      raceWorld.remove(ghostKart.root);
+      ghostKart.root = null;
+    }
+    renderVehicleSwitch();
+    syncVehicleCopy();
+    if(!silent){
+      try{ localStorage.setItem(VEHICLE_KEY, v); }catch(e){}
+      Sound.beep(760, 0.06);
+    }
+    return true;
+  }
+
+  function initVehicleGarage(){
+    var saved = '';
+    try{ saved = localStorage.getItem(VEHICLE_KEY) || ''; }catch(e){}
+    if(!vehicleById[saved]) saved = 'suitcase';
+    applyVehicle(saved, true);
+  }
+
+  document.getElementById('vehicleSwitch').addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('[data-vehicle]') : null;
+    if(!b) return;
+    var id = b.getAttribute('data-vehicle');
+    if(state === 'play' || state === 'countdown' || state === 'raceReplay') return;
+    applyVehicle(id, false);
+  });
+
   // cool rim light that separates the kart from the bright terminal
   var rimLight = new THREE.PointLight(0x62cfe8, 0.42, 10, 2);
   scene.add(rimLight);
@@ -5992,7 +6699,7 @@ body.touchMode .pcBadge{display:none}
       var ddCoast = document.getElementById('dist');
       if(ddCoast) ddCoast.textContent = '645 m';
     }else{
-      title.innerHTML = '最后<em id="titleSeconds">' + TIME_LIMIT + '</em>秒<small>把行李箱开到 A3 登机口</small>';
+      title.innerHTML = '最后<em id="titleSeconds">' + TIME_LIMIT + '</em>秒<small>把' + vehicleDisplayName() + '开到 A3 登机口</small>';
       kickerA.textContent = 'A3'; kickerB.textContent = '乘机计时赛';
       lead.textContent = '机场航站楼竞速。漂移攒气、放氮气冲刺，穿过锥桶和行李车的堵截，赶上最后一段登机时间。';
       tags.innerHTML = '<span>漂移集气</span><span>氮气加速</span><span>A3 · 558 m</span>';
@@ -6574,6 +7281,7 @@ body.touchMode .pcBadge{display:none}
   window.addEventListener('resize', resize);
   window.addEventListener('orientationchange', function(){ setTimeout(resize, 200); });
   resize();
+  initVehicleGarage();
   setMap(customCfg.map || 'airport', true);
 
   // hint text by device
