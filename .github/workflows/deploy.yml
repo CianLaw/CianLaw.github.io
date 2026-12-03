@@ -21,10 +21,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - name: Download the full site (v3.2.1 night lights)
+      - name: Download the full site (v3.2.2 bespoke buildings)
         run: |
-          curl -L -k --retry 3 --retry-all-errors --retry-delay 2 --connect-timeout 15 --max-time 240 --http1.1 --fail -o /tmp/site.zip "https://aka.doubaocdn.com/s/cTYovP9yxE"
-          echo "6f4f82bcf89440219a3c906f1d5fee588f26d324afaa2c51bf03980c8f37e0ef  /tmp/site.zip" | sha256sum -c -
+          curl -L -k --retry 3 --retry-all-errors --retry-delay 2 --connect-timeout 15 --max-time 240 --http1.1 --fail -o /tmp/site.zip "https://aka.doubaocdn.com/s/D4k2zBwfHd"
+          echo "39ecad8da76525dc258e0e8e4017c611a9b0c39bce9738d83e8fff7e3f082b34  /tmp/site.zip" | sha256sum -c -
           rm -rf /tmp/site && mkdir -p /tmp/site
           unzip -q /tmp/site.zip -d /tmp/site
       - name: Replace the whole site
@@ -34,5 +34,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Deploy Little City 3.2.1 night lights" || true
+          git commit -m "Deploy Little City 3.2.2 bespoke buildings" || true
           git push origin HEAD:main
