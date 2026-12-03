@@ -23,8 +23,8 @@ jobs:
           ref: main
       - name: Download the full site (v3.4.6 Town Data and Event Switches)
         run: |
-          curl -L -k --retry 3 --retry-all-errors --retry-delay 2 --connect-timeout 15 --max-time 240 --http1.1 --fail -o /tmp/site.zip "https://aka.doubaocdn.com/s/2ipIZa2PKg"
-          echo "3cece91e37ecba0fc61aa109369f09d83a79c014a8e3c2a62fe05d1bf87c2fda  /tmp/site.zip" | sha256sum -c -
+          curl -L -k --retry 3 --retry-all-errors --retry-delay 2 --connect-timeout 15 --max-time 240 --http1.1 --fail -o /tmp/site.zip "https://aka.doubaocdn.com/s/uh0hcWshRk"
+          echo "2a717b814209f6532645d3379de4027ebfb9ad9dff708bb70bb4349edd03fb90  /tmp/site.zip" | sha256sum -c -
           rm -rf /tmp/site && mkdir -p /tmp/site
           unzip -q /tmp/site.zip -d /tmp/site
       - name: Replace the whole site
