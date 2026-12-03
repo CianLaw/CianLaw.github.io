@@ -23,8 +23,8 @@ jobs:
           ref: main
       - name: Download the full site (v3.4.1 Building Compounds)
         run: |
-          curl -L -k --retry 3 --retry-all-errors --retry-delay 2 --connect-timeout 15 --max-time 240 --http1.1 --fail -o /tmp/site.zip "https://aka.doubaocdn.com/s/2oOX3t2L4w"
-          echo "cdb0723039c29d13971cf9371bf6de139af9a15bd928cb7c310e7076c8548af6  /tmp/site.zip" | sha256sum -c -
+          curl -L -k --retry 3 --retry-all-errors --retry-delay 2 --connect-timeout 15 --max-time 240 --http1.1 --fail -o /tmp/site.zip "https://aka.doubaocdn.com/s/iFdutkzcrC"
+          echo "14134418c49a748d472110f457fc3d56708601af4ddb9e38a6a99af3f49da38a  /tmp/site.zip" | sha256sum -c -
           rm -rf /tmp/site && mkdir -p /tmp/site
           unzip -q /tmp/site.zip -d /tmp/site
       - name: Replace the whole site
