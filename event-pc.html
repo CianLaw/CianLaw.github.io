@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#efe4d2" />
+    <title>演武大会 · 电脑版 · Little City</title>
+    <meta name="description" content="Little City 的演武大会电脑版入口。" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  </head>
+  <body>
+    <p>正在打开演武大会电脑版…</p>
+    <script>
+      const next = new URL('event.html', location.href);
+      next.search = location.search;
+      next.searchParams.set('edition', 'pc');
+      next.hash = location.hash;
+      location.replace(next.toString());
+    </script>
+    <noscript><a href="event.html?edition=pc">打开演武大会电脑版</a></noscript>
+  </body>
+</html>
