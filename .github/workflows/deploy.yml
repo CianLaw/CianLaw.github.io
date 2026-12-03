@@ -23,8 +23,8 @@ jobs:
           ref: main
       - name: Download the full site (v3.2.3 HUD overlap fix)
         run: |
-          curl -L -k --retry 3 --retry-all-errors --retry-delay 2 --connect-timeout 15 --max-time 240 --http1.1 --fail -o /tmp/site.zip "https://aka.doubaocdn.com/s/xDTV9Exa5C"
-          echo "e213a588e8337352fe9789b9d06f83ffa457a30c993e4b6db89e3d7c89fa7438  /tmp/site.zip" | sha256sum -c -
+          curl -L -k --retry 3 --retry-all-errors --retry-delay 2 --connect-timeout 15 --max-time 240 --http1.1 --fail -o /tmp/site.zip "https://aka.doubaocdn.com/s/VzvlAGU2SP"
+          echo "0d7e204f74931728745085dbf06f81e5d37998aead909d650a37fe7c860c06ee  /tmp/site.zip" | sha256sum -c -
           rm -rf /tmp/site && mkdir -p /tmp/site
           unzip -q /tmp/site.zip -d /tmp/site
       - name: Replace the whole site
