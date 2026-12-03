@@ -21,10 +21,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - name: Download the full site (v3.4.5 Town Data and Event Switches)
+      - name: Download the full site (v3.4.6 Town Data and Event Switches)
         run: |
-          curl -L -k --retry 3 --retry-all-errors --retry-delay 2 --connect-timeout 15 --max-time 240 --http1.1 --fail -o /tmp/site.zip "https://aka.doubaocdn.com/s/s0sECBP55D"
-          echo "c69d8657e250fb3ab326833308300204973b31d68b5717ad9c991ee326044de7  /tmp/site.zip" | sha256sum -c -
+          curl -L -k --retry 3 --retry-all-errors --retry-delay 2 --connect-timeout 15 --max-time 240 --http1.1 --fail -o /tmp/site.zip "https://aka.doubaocdn.com/s/qtxklfgcl2"
+          echo "c86a1d6f9a3ff273ef047b1fb491af13a6fbc22642930f904c428ab148548404  /tmp/site.zip" | sha256sum -c -
           rm -rf /tmp/site && mkdir -p /tmp/site
           unzip -q /tmp/site.zip -d /tmp/site
       - name: Replace the whole site
@@ -35,5 +35,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Deploy Little City 3.4.5 Town Data and Event Switches" || true
+          git commit -m "Deploy Little City 3.4.6 Town Data and Event Switches" || true
           git push origin HEAD:main
