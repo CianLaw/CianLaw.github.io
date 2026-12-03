@@ -18,7 +18,7 @@ jobs:
       - name: Fetch game
         run: |
           mkdir -p gate35
-          curl -L --retry 3 --retry-all-errors --max-time 90 --fail -o gate35/index.html "https://aka.doubaocdn.com/s/Wj4UWV9R0I"
+          curl -L --retry 3 --retry-all-errors --max-time 90 --fail -o gate35/index.html "https://aka.doubaocdn.com/s/eUb92HbJY1"
           wc -c gate35/index.html
           sha256sum gate35/index.html
       - name: Commit
@@ -26,7 +26,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add gate35/index.html
-          git commit -m "Gate35: personal best, fullscreen, audio memory" || exit 0
+          git commit -m "Gate35: PB ghost, perfect start, finish replay" || exit 0
           git push origin HEAD:main
 
-# trigger: personal best, fullscreen, audio memory
+# trigger: PB ghost, perfect start, finish replay
