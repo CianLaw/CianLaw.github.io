@@ -1,29 +1,39 @@
 name: Deploy Little City
 
 on:
+  workflow_run:
+    workflows: ["pages build and deployment"]
+    types: [completed]
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.deploy/trigger'
 
 permissions:
   contents: write
 
 jobs:
   deploy:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
+      - name: Skip when this build is already live
+        id: check
+        run: |
+          if grep -q "assets/game-Bw6jx15J.js" game.html; then
+            echo "already=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "already=false" >> "$GITHUB_OUTPUT"
+          fi
       - name: Download the full site (v3.4.7 Building Identity and Shop Signs)
+        if: steps.check.outputs.already != 'true'
         run: |
           curl -4 -L -k --retry 5 --retry-all-errors --retry-delay 3 --connect-timeout 30 --max-time 300 --http1.1 --fail -o /tmp/site.zip "https://aka.doubaocdn.com/s/7e0gCPhXuq"
           echo "a236d3718d7aba4e67770701ffe49a0cdddb87b27ff8effeacf0bd918ccb7114  /tmp/site.zip" | sha256sum -c -
           rm -rf /tmp/site && mkdir -p /tmp/site
           unzip -q /tmp/site.zip -d /tmp/site
       - name: Replace the whole site
+        if: steps.check.outputs.already != 'true'
         run: |
           find . -mindepth 1 -maxdepth 1 ! -name '.git' ! -name '.github' -exec rm -rf {} +
           cp -a /tmp/site/. .
