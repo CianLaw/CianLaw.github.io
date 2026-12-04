@@ -1,9 +1,6 @@
-name: Deploy Little City
+name: Deploy Little City 3.15.0
 
 on:
-  workflow_run:
-    workflows: ["pages build and deployment"]
-    types: [completed]
   workflow_dispatch:
   push:
     branches: [main]
@@ -15,35 +12,24 @@ permissions:
 
 jobs:
   deploy:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' || github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - name: Skip when this build is already live
-        id: check
+      - name: Download Little City 3.15.0 six-island build
         run: |
-          if grep -q "assets/game-B4kceDcL.js" game.html; then
-            echo "already=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "already=false" >> "$GITHUB_OUTPUT"
-          fi
-      - name: Download the full site (v3.14.0 carrier and airbase visual overhaul)
-        if: steps.check.outputs.already != 'true'
-        run: |
-          curl -4 -L -k --retry 5 --retry-all-errors --retry-delay 3 --connect-timeout 30 --max-time 300 --http1.1 --fail -o /tmp/site.zip "https://aka.doubaocdn.com/s/rGxYdnW63s"
-          echo "a2e4599d0a8e2106989e66fa34ea96c3827b3867bfa928e0ec0b948f8f0e3fcb  /tmp/site.zip" | sha256sum -c -
+          curl -4 -L -k --retry 5 --retry-all-errors --retry-delay 3 --connect-timeout 30 --max-time 300 --http1.1 --fail -o /tmp/site.zip "https://aka.doubaocdn.com/s/8IiLw9gORd"
+          echo "5a3e6f84a1f2947a4f485a062c9bc99463dd51679faaa9b486a958f8dadbe43f  /tmp/site.zip" | sha256sum -c -
           rm -rf /tmp/site && mkdir -p /tmp/site
           unzip -q /tmp/site.zip -d /tmp/site
-      - name: Replace the whole site
-        if: steps.check.outputs.already != 'true'
+      - name: Replace the site
         run: |
           find . -mindepth 1 -maxdepth 1 ! -name '.git' ! -name '.github' -exec rm -rf {} +
-          cp -a /tmp/site/. .
+          cp -a /tmp/site/webdist/. .
           touch .nojekyll
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Deploy Little City 3.14.0 carrier and airbase visual overhaul" || true
+          git commit -m "Deploy Little City 3.15.0 six-island war" || true
           git push origin HEAD:main
