@@ -24,16 +24,16 @@ jobs:
       - name: Skip when this build is already live
         id: check
         run: |
-          if grep -q "assets/game-DmjWgE53.js" game.html; then
+          if grep -q "assets/game-Dt8XO-31.js" game.html; then
             echo "already=true" >> "$GITHUB_OUTPUT"
           else
             echo "already=false" >> "$GITHUB_OUTPUT"
           fi
-      - name: Download the full site (v3.7.0 Future Tech)
+      - name: Download the full site (v3.7.1 Future Tech, save fix)
         if: steps.check.outputs.already != 'true'
         run: |
-          curl -4 -L -k --retry 5 --retry-all-errors --retry-delay 3 --connect-timeout 30 --max-time 300 --http1.1 --fail -o /tmp/site.zip "https://aka.doubaocdn.com/s/OLP5Y4Pjv8"
-          echo "b97f8947af92b5be86ca3a1d7d8e2ae0322d03e99fd013a6805909deb42f6970  /tmp/site.zip" | sha256sum -c -
+          curl -4 -L -k --retry 5 --retry-all-errors --retry-delay 3 --connect-timeout 30 --max-time 300 --http1.1 --fail -o /tmp/site.zip "https://aka.doubaocdn.com/s/mVUPZd8o4k"
+          echo "112f484ef3ca9345d9d753c1dda29c3ec52323d6611fc5f95c241c8cc265b367  /tmp/site.zip" | sha256sum -c -
           rm -rf /tmp/site && mkdir -p /tmp/site
           unzip -q /tmp/site.zip -d /tmp/site
       - name: Replace the whole site
@@ -45,5 +45,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Deploy Little City 3.7.0 Future Tech" || true
+          git commit -m "Deploy Little City 3.7.1 save fix" || true
           git push origin HEAD:main
