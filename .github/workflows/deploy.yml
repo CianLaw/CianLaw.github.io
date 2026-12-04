@@ -28,7 +28,7 @@ jobs:
       - name: Skip when this build is already live
         id: check
         run: |
-          if grep -q "assets/game-C_3Bu8Fl.js" game.html; then
+          if grep -q "assets/game-CblYVBux.js" game.html; then
             echo "already=true" >> "$GITHUB_OUTPUT"
           else
             echo "already=false" >> "$GITHUB_OUTPUT"
@@ -36,8 +36,8 @@ jobs:
       - name: Download the full site (v3.11.0 Living Carrier Shipyard)
         if: steps.check.outputs.already != 'true'
         run: |
-          curl -4 -L -k --retry 5 --retry-all-errors --retry-delay 3 --connect-timeout 30 --max-time 300 --http1.1 --fail -o /tmp/site.zip "https://aka.doubaocdn.com/s/kRzYQQ93lN"
-          echo "61637d7e0ac19341019ad23e82c4b7ba108d706ae7fc2d00028d549549735982  /tmp/site.zip" | sha256sum -c -
+          curl -4 -L -k --retry 5 --retry-all-errors --retry-delay 3 --connect-timeout 30 --max-time 300 --http1.1 --fail -o /tmp/site.zip "https://aka.doubaocdn.com/s/XSBKY54qGK"
+          echo "43cb4e9dc88e2fde9e5f371076f69b3ecbb4c7cf0590fd0b780c6cd6065fb30d  /tmp/site.zip" | sha256sum -c -
           rm -rf /tmp/site && mkdir -p /tmp/site
           unzip -q /tmp/site.zip -d /tmp/site
       - name: Replace the whole site
