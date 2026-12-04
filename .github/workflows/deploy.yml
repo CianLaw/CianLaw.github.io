@@ -24,16 +24,16 @@ jobs:
       - name: Skip when this build is already live
         id: check
         run: |
-          if grep -q "assets/game-BQjHkDJD.js" game.html; then
+          if grep -q "assets/game-DuL30U1b.js" game.html; then
             echo "already=true" >> "$GITHUB_OUTPUT"
           else
             echo "already=false" >> "$GITHUB_OUTPUT"
           fi
-      - name: Download the full site (v3.8.0 Captains, Crowns and Sky)
+      - name: Download the full site (v3.9.0 Launch Bays and Modern Works)
         if: steps.check.outputs.already != 'true'
         run: |
-          curl -4 -L -k --retry 5 --retry-all-errors --retry-delay 3 --connect-timeout 30 --max-time 300 --http1.1 --fail -o /tmp/site.zip "https://aka.doubaocdn.com/s/Az9qPeNZF0"
-          echo "58483f86d0f5a8f2b72a5ccd9134ac54cdfedc47b8f098774d4cf2f92387a0a2  /tmp/site.zip" | sha256sum -c -
+          curl -4 -L -k --retry 5 --retry-all-errors --retry-delay 3 --connect-timeout 30 --max-time 300 --http1.1 --fail -o /tmp/site.zip "https://aka.doubaocdn.com/s/uFPwv8K4jX"
+          echo "6961916cb0ec02cdd5cde556d07c8a300e0388605a8f6df042f1c77845654a59  /tmp/site.zip" | sha256sum -c -
           rm -rf /tmp/site && mkdir -p /tmp/site
           unzip -q /tmp/site.zip -d /tmp/site
       - name: Replace the whole site
@@ -45,5 +45,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Deploy Little City 3.8.0 Captains, Crowns and Sky" || true
+          git commit -m "Deploy Little City 3.9.0 Launch Bays and Modern Works" || true
           git push origin HEAD:main
