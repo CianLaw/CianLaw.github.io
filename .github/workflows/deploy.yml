@@ -13,10 +13,6 @@ on:
 permissions:
   contents: write
 
-concurrency:
-  group: pages-deploy
-  cancel-in-progress: true
-
 jobs:
   deploy:
     if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' || github.event_name == 'push'
@@ -28,16 +24,16 @@ jobs:
       - name: Skip when this build is already live
         id: check
         run: |
-          if grep -q "assets/game-CblYVBux.js" game.html; then
+          if grep -q "assets/game-B7kP7Mn6.js" game.html; then
             echo "already=true" >> "$GITHUB_OUTPUT"
           else
             echo "already=false" >> "$GITHUB_OUTPUT"
           fi
-      - name: Download the full site (v3.11.0 Living Carrier Shipyard)
+      - name: Download the full site (v3.12.0 Future Tech & Launch Animations)
         if: steps.check.outputs.already != 'true'
         run: |
-          curl -4 -L -k --retry 5 --retry-all-errors --retry-delay 3 --connect-timeout 30 --max-time 300 --http1.1 --fail -o /tmp/site.zip "https://aka.doubaocdn.com/s/XSBKY54qGK"
-          echo "43cb4e9dc88e2fde9e5f371076f69b3ecbb4c7cf0590fd0b780c6cd6065fb30d  /tmp/site.zip" | sha256sum -c -
+          curl -4 -L -k --retry 5 --retry-all-errors --retry-delay 3 --connect-timeout 30 --max-time 300 --http1.1 --fail -o /tmp/site.zip "https://aka.doubaocdn.com/s/cJUAbvs8VE"
+          echo "6d23a025e89f887a4363eb0b2b64cd69dc4af30f508f4cfbbf6af5e5c3d3734f  /tmp/site.zip" | sha256sum -c -
           rm -rf /tmp/site && mkdir -p /tmp/site
           unzip -q /tmp/site.zip -d /tmp/site
       - name: Replace the whole site
@@ -49,5 +45,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Deploy Little City 3.11.0 Living Carrier Shipyard" || true
+          git commit -m "Deploy Little City 3.12.0 Future Tech and Launch Animations" || true
           git push origin HEAD:main
