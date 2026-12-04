@@ -24,7 +24,7 @@ jobs:
       - name: Skip when this build is already live
         id: check
         run: |
-          if grep -q "assets/game-CxGkJ88A.js" game.html; then
+          if grep -q "assets/game-BIAZ0B3k.js" game.html; then
             echo "already=true" >> "$GITHUB_OUTPUT"
           else
             echo "already=false" >> "$GITHUB_OUTPUT"
@@ -32,8 +32,8 @@ jobs:
       - name: Download the full site (v3.14.0 Wide Island & Task Chain)
         if: steps.check.outputs.already != 'true'
         run: |
-          curl -4 -L -k --retry 5 --retry-all-errors --retry-delay 3 --connect-timeout 30 --max-time 300 --http1.1 --fail -o /tmp/site.zip "https://aka.doubaocdn.com/s/ny3vai3DSS"
-          echo "9bfb19b95b6f438ddedc3a2ab831ec2607e4a57d965c08cbee81557950d8d762  /tmp/site.zip" | sha256sum -c -
+          curl -4 -L -k --retry 5 --retry-all-errors --retry-delay 3 --connect-timeout 30 --max-time 300 --http1.1 --fail -o /tmp/site.zip "https://aka.doubaocdn.com/s/758aYgw2GW"
+          echo "8ece852213c016e9b92933da4a5aee282d8b69466d345322edd054faa43d9146  /tmp/site.zip" | sha256sum -c -
           rm -rf /tmp/site && mkdir -p /tmp/site
           unzip -q /tmp/site.zip -d /tmp/site
       - name: Replace the whole site
@@ -45,5 +45,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Deploy Little City 3.14.0 final: wide island, task chain and per-seed starter baseline" || true
+          git commit -m "Deploy Little City 3.14.0 final QA: task pill label, hidden task UI, all-complete banner" || true
           git push origin HEAD:main
