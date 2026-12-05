@@ -19,8 +19,8 @@ jobs:
           ref: main
       - name: Download Little City 3.17.0 island build
         run: |
-          curl -4 -L -k --retry 5 --retry-all-errors --retry-delay 3 --connect-timeout 30 --max-time 300 --http1.1 --fail -o /tmp/site.zip "https://aka.doubaocdn.com/s/u7IJQLSDc4"
-          echo "1a47bc7e328e5027038d07c370a0ee5266b29f8c778207bc474d7fe20e37219b  /tmp/site.zip" | sha256sum -c -
+          curl -4 -L -k --retry 5 --retry-all-errors --retry-delay 3 --connect-timeout 30 --max-time 300 --http1.1 --fail -o /tmp/site.zip "https://aka.doubaocdn.com/s/9qgj9jTLnu"
+          echo "ad08dc19f262f14297f395b32e21e3407b4da3d6620d18e1e977bea372afc0c0  /tmp/site.zip" | sha256sum -c -
           rm -rf /tmp/site && mkdir -p /tmp/site
           unzip -q /tmp/site.zip -d /tmp/site
       - name: Replace the site
