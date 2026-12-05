@@ -1,4 +1,4 @@
-name: Deploy Little City 3.15.0
+name: Deploy Little City 3.16.0
 
 on:
   workflow_dispatch:
@@ -17,19 +17,19 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - name: Download Little City 3.15.0 six-island build
+      - name: Download Little City 3.16.0 six-island build
         run: |
-          curl -4 -L -k --retry 5 --retry-all-errors --retry-delay 3 --connect-timeout 30 --max-time 300 --http1.1 --fail -o /tmp/site.zip "https://aka.doubaocdn.com/s/CRvj9biW5r"
-          echo "9d8c202bd50b74907289331f4ef0e0a79822b18c7f9709c68e6f7fc280dc1b03  /tmp/site.zip" | sha256sum -c -
+          curl -4 -L -k --retry 5 --retry-all-errors --retry-delay 3 --connect-timeout 30 --max-time 300 --http1.1 --fail -o /tmp/site.zip "https://aka.doubaocdn.com/s/3Ci8SbZV1H"
+          echo "7ce2c398d22c00e32519577a4b20196e9efc3630bcd11f3261d3d318d2c8fa9e  /tmp/site.zip" | sha256sum -c -
           rm -rf /tmp/site && mkdir -p /tmp/site
           unzip -q /tmp/site.zip -d /tmp/site
       - name: Replace the site
         run: |
           find . -mindepth 1 -maxdepth 1 ! -name '.git' ! -name '.github' -exec rm -rf {} +
-          cp -a /tmp/site/webdist/. .
+          cp -a /tmp/site/. .
           touch .nojekyll
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Deploy Little City 3.15.0 six-island war" || true
+          git commit -m "Deploy Little City 3.16.0 six-island war" || true
           git push origin HEAD:main
