@@ -1,4 +1,4 @@
-name: Deploy Little City 3.17.3
+name: Deploy Little City 3.17.4
 
 on:
   workflow_dispatch:
@@ -17,10 +17,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - name: Download Little City 3.17.3 no-coffee build
+      - name: Download Little City 3.17.4 faster-loader build
         run: |
-          curl -4 -L -k --retry 5 --retry-all-errors --retry-delay 3 --connect-timeout 30 --max-time 300 --http1.1 --fail -o /tmp/site.zip "https://aka.doubaocdn.com/s/mKxdEic3oq"
-          echo "e923c16406a81891bbc8aab2b3d660e00f7355903eb25a2d0357c419f2c82df6  /tmp/site.zip" | sha256sum -c -
+          curl -4 -L -k --retry 5 --retry-all-errors --retry-delay 3 --connect-timeout 30 --max-time 300 --http1.1 --fail -o /tmp/site.zip "https://aka.doubaocdn.com/s/PCDRugq9UJ"
+          echo "f048a954e0fe1632f72cbccc2828333086b75d905b6b6be881cf4fb473c84fca  /tmp/site.zip" | sha256sum -c -
           rm -rf /tmp/site && mkdir -p /tmp/site
           unzip -q /tmp/site.zip -d /tmp/site
       - name: Replace the site
@@ -31,5 +31,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Deploy Little City 3.17.3 no coffee links" || true
+          git commit -m "Deploy Little City 3.17.4 faster loader" || true
           git push origin HEAD:main
