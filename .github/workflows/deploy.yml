@@ -1,4 +1,4 @@
-name: Deploy Little City 3.17.0
+name: Deploy Little City 3.17.1
 
 on:
   workflow_dispatch:
@@ -17,10 +17,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - name: Download Little City 3.17.0 island build
+      - name: Download Little City 3.17.1 starter-village build
         run: |
-          curl -4 -L -k --retry 5 --retry-all-errors --retry-delay 3 --connect-timeout 30 --max-time 300 --http1.1 --fail -o /tmp/site.zip "https://aka.doubaocdn.com/s/9qgj9jTLnu"
-          echo "ad08dc19f262f14297f395b32e21e3407b4da3d6620d18e1e977bea372afc0c0  /tmp/site.zip" | sha256sum -c -
+          curl -4 -L -k --retry 5 --retry-all-errors --retry-delay 3 --connect-timeout 30 --max-time 300 --http1.1 --fail -o /tmp/site.zip "https://aka.doubaocdn.com/s/PiazrBiEFL"
+          echo "22913c969c49a4b180b537da42c23ef79af837a418bf2796b67474fc48e271f9  /tmp/site.zip" | sha256sum -c -
           rm -rf /tmp/site && mkdir -p /tmp/site
           unzip -q /tmp/site.zip -d /tmp/site
       - name: Replace the site
@@ -31,5 +31,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Deploy Little City 3.17.0 big island" || true
+          git commit -m "Deploy Little City 3.17.1 starter village" || true
           git push origin HEAD:main
