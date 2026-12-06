@@ -197,7 +197,7 @@ import"./modulepreload-polyfill-P2Xu9kJm.js";import{a as e,c as t,d as n,i as r,
 
         <section class="panel">
           <div class="panel-head"><b>${A(`关于`,`About`)}</b><span>${r} v${o}</span></div>
-          <p class="about-copy">${A(`《纸片未来城》是基于 Derek Yao 的 MIT 开源作品`,`Paper Future City is a derivative of`)} <b>Little City</b>${A(` 的二次创作。大厅、土地库、未来科技、军事设施与动态发射为独立改造；城镇生长规则沿用原版。`,` by Derek Yao, open source under MIT. The lobby, land library, future tech, military facilities and dynamic launches are independent additions; the town-growth rules remain from the original.`)}</p>
+          <p class="about-copy">${A(`本作由 Derek Yao 以 MIT 许可开源的原版作品二次创作而来。大厅、土地库、未来科技、军事设施与动态发射为独立改造；城镇生长规则沿用原版。`,`A derivative of Derek Yao's MIT-licensed original. The lobby, land library, future tech, military facilities and dynamic launches are independent additions; the town-growth rules remain from the original.`)}</p>
           <button class="list-btn" data-act="license"><span>MIT ${A(`版权声明`,`Copyright notice`)}</span><em>${A(`查看全文`,`Read the full text`)} ›</em></button>
           <p class="tiny-note">${A(`源码：`,`Source: `)}github.com/yaoderek/littlecity.io</p>
         </section>
