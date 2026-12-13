@@ -1,4 +1,4 @@
-name: Deploy Little City 3.20.1
+name: Deploy Little City 3.21.0
 
 on:
   workflow_dispatch:
@@ -17,10 +17,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-      - name: Download Little City 3.20.1 sponsor build
+      - name: Download Little City 3.21.0 sponsor ticket build
         run: |
-          curl -4 -L -k --retry 5 --retry-all-errors --retry-delay 3 --connect-timeout 30 --max-time 300 --http1.1 --fail -o /tmp/site.zip "https://aka.doubaocdn.com/s/Jl1rEBVf7g"
-          echo "720367f8b0f37519038275e86cd4ced073586d1472a29be4b9f97b8810d4f772  /tmp/site.zip" | sha256sum -c -
+          curl -4 -L -k --retry 5 --retry-all-errors --retry-delay 3 --connect-timeout 30 --max-time 300 --http1.1 --fail -o /tmp/site.zip "https://aka.doubaocdn.com/s/GbVmV0ZPAY"
+          echo "be11d1ba69e319594ad8cf0c12ca9ea128124f28b5cd9535c1f72f8ba4598f4c  /tmp/site.zip" | sha256sum -c -
           rm -rf /tmp/site && mkdir -p /tmp/site
           unzip -q /tmp/site.zip -d /tmp/site
       - name: Replace the site
@@ -31,5 +31,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Deploy Little City 3.20.1 sponsor" || true
+          git commit -m "Deploy Little City 3.21.0 sponsor ticket" || true
           git push origin HEAD:main
